@@ -197,7 +197,7 @@ function trainStep(
 
 // ─── Compute (for snapshot display, no training step here) ───────────────────
 
-const GRID_N = 16;
+const GRID_N = 14;
 
 function computePaintTrain(state: PaintTrainState): PaintTrainResult {
   const { points, weights, hiddenSize, activation } = state;

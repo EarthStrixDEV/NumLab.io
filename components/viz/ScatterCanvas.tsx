@@ -89,17 +89,20 @@ export default function ScatterCanvas({
 
   // ─── Event helpers ────────────────────────────────────────────────────────
 
-  function svgCoords(e: React.MouseEvent | React.TouchEvent): { sx: number; sy: number } {
-    const svg = svgRef.current;
-    if (!svg) return { sx: 0, sy: 0 };
-    const rect = svg.getBoundingClientRect();
-    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
-    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
-    return {
-      sx: (clientX - rect.left) * (width / rect.width),
-      sy: (clientY - rect.top) * (height / rect.height),
-    };
-  }
+  const svgCoords = useCallback(
+    (e: React.MouseEvent | React.TouchEvent): { sx: number; sy: number } => {
+      const svg = svgRef.current;
+      if (!svg) return { sx: 0, sy: 0 };
+      const rect = svg.getBoundingClientRect();
+      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+      const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+      return {
+        sx: (clientX - rect.left) * (width / rect.width),
+        sy: (clientY - rect.top) * (height / rect.height),
+      };
+    },
+    [width, height]
+  );
 
   const handleSvgClick = useCallback((e: React.MouseEvent<SVGSVGElement>) => {
     if (dragging !== null) return;
@@ -109,7 +112,7 @@ export default function ScatterCanvas({
     const y = fromSvgY(sy);
     if (x < xMin || x > xMax || y < yMin || y > yMax) return;
     onAddPoint({ x, y });
-  }, [dragging, onAddPoint, fromSvgX, fromSvgY, xMin, xMax, yMin, yMax]);
+  }, [dragging, onAddPoint, fromSvgX, fromSvgY, svgCoords, xMin, xMax, yMin, yMax]);
 
   const handlePointMouseDown = useCallback((e: React.MouseEvent, index: number) => {
     if (!onDragPoint) return;
@@ -123,7 +126,7 @@ export default function ScatterCanvas({
     const x = Math.max(xMin, Math.min(xMax, fromSvgX(sx)));
     const y = Math.max(yMin, Math.min(yMax, fromSvgY(sy)));
     onDragPoint(dragging, { x, y });
-  }, [dragging, onDragPoint, fromSvgX, fromSvgY, xMin, xMax, yMin, yMax]);
+  }, [dragging, onDragPoint, fromSvgX, fromSvgY, svgCoords, xMin, xMax, yMin, yMax]);
 
   const handleMouseUp = useCallback(() => setDragging(null), []);
 

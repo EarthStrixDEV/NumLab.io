@@ -121,6 +121,9 @@ export function PlaygroundShell({ playground }: Props) {
   const { t } = useT();
 
   // ── State init from URL or initialState ───────────────────────────────────
+  // Intentional empty deps: URL state is read once on mount; subsequent
+  // changes to playground/searchParams are not meant to re-initialize state
+  // (would clobber user edits). Re-initialization happens via reset button.
   const initialState = useMemo(() => {
     const encoded = searchParams.get('s');
     if (encoded) {
@@ -128,7 +131,8 @@ export function PlaygroundShell({ playground }: Props) {
       if (decoded !== null) return decoded;
     }
     return playground.initialState;
-  }, []); // intentional empty deps — only runs once on mount
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [state, setState] = useState<unknown>(initialState);
   const [hovered, setHovered] = useState<unknown>(null);
