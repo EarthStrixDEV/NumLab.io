@@ -1,0 +1,83 @@
+/* ─── circuit-canvas.css — Ohm's Law circuit schematic ─── */
+
+.circuit-canvas-svg {
+  display: block;
+}
+
+.circuit-wire {
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-resistor-zigzag {
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-highlight-bg {
+  fill: var(--sage-bg);
+  stroke: var(--sage);
+  stroke-width: 1.5;
+}
+
+.circuit-arrow-fill {
+  fill: var(--text-secondary);
+}
+
+.circuit-component-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.circuit-label-computed {
+  fill: var(--sage);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.circuit-value-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  fill: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.circuit-symbol-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  fill: var(--text-tertiary);
+}
+
+/* Animated current dashes traveling along wire */
+.circuit-current-anim {
+  stroke: var(--sage);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 0;
+  animation: circuit-current-flow 1s linear infinite;
+}
+
+@keyframes circuit-current-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .circuit-current-anim {
+    animation: none;
+    stroke-dasharray: none;
+    stroke: transparent;
+  }
+}

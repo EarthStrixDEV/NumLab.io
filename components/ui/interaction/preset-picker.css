@@ -1,0 +1,98 @@
+/* ─── PresetPicker ──────────────────────────────────────────────────────────
+   Quick-action chip row for preset state loading.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.preset-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Eyebrow label — JetBrains Mono per style guide §4.5 */
+.preset-picker-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.preset-picker-label::before {
+  content: '// ';
+}
+
+/* Chip row — wraps on narrow viewport */
+.preset-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Wrapper — needs relative for Hint absolute positioning */
+.preset-chip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Chip — styled as tag-chip variant (§5.4 of style guide) */
+.preset-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-in-out),
+    border-color var(--duration-fast) var(--ease-in-out),
+    color var(--duration-fast) var(--ease-in-out),
+    transform var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.preset-chip:hover,
+.preset-chip:focus-visible {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.preset-chip:active {
+  transform: translateY(0);
+  background: var(--sky-bg);
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+/* Focus ring */
+.preset-chip:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* Compact variant — smaller padding */
+.preset-picker--compact .preset-chip {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-chip {
+    transition: none;
+  }
+  .preset-chip:hover,
+  .preset-chip:focus-visible {
+    transform: none;
+  }
+}

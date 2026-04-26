@@ -1,0 +1,82 @@
+/* ─── neural.css — neural network visualization ─── */
+
+.neural-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* SVG connection layer sits behind DOM neuron columns */
+.neural-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.neural-conn {
+  stroke: var(--border);
+  stroke-width: 0.8;
+  transition: stroke var(--duration-base) var(--ease-in-out),
+              stroke-width var(--duration-base) var(--ease-in-out);
+}
+.neural-conn.active {
+  stroke: var(--lilac);
+  stroke-width: 1.4;
+}
+
+/* Columns of neurons laid out with flex */
+.neural-layers {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  gap: 0;
+}
+
+.neural-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.neural-col-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  user-select: none;
+}
+
+/* Individual neuron circle */
+.neural-neuron {
+  border-radius: 50%;
+  background: var(--surface);
+  transition:
+    border-color var(--duration-base) var(--ease-in-out),
+    background var(--duration-base) var(--ease-in-out),
+    transform var(--duration-fast) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.neural-neuron.layer-input  { border: 1.5px solid var(--sky); }
+.neural-neuron.layer-hidden { border: 1.5px solid var(--lilac); }
+.neural-neuron.layer-output { border: 1.5px solid var(--sage); }
+
+/* Activation fill state */
+.neural-neuron.active.layer-input  { background: var(--sky); }
+.neural-neuron.active.layer-hidden { background: var(--lilac); }
+.neural-neuron.active.layer-output { background: var(--sage); }
+
+/* Firing pulse — triggered by Framer Motion in TSX */

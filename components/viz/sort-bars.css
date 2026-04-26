@@ -1,0 +1,66 @@
+/* ─── sort-bars.css — animated sorting visualization bars ─── */
+
+.sort-bars-root {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  position: relative;
+  /* gap + bar width set inline from component (responsive to container) */
+}
+
+/* Each bar is a column */
+.sort-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  min-width: 0;
+}
+
+/* The bar rectangle itself (width set inline) */
+.sort-bar-rect {
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 4px;
+  overflow: hidden;
+  transition:
+    background var(--duration-base) var(--ease-in-out),
+    height var(--duration-slow) var(--ease-bounce);
+}
+
+/* Default state */
+.sort-bar-rect.state-default    { background: var(--peach); }
+/* Highlighted (compare pair) */
+.sort-bar-rect.state-highlighted { background: var(--sky); }
+/* Sorted (in final position) */
+.sort-bar-rect.state-sorted     { background: var(--sage); }
+/* Pivot element */
+.sort-bar-rect.state-pivot      { background: var(--gold); }
+
+/* Numeric label inside bar, at the bottom */
+.sort-bar-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 0 6px;
+  text-align: center;
+  line-height: 1;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Optional index label below bar */
+.sort-bar-index {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}

@@ -1,0 +1,45 @@
+/* ─── line-chart.css — multi-series SVG line chart ─── */
+
+.line-chart-svg {
+  display: block;
+}
+
+.line-chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.line-chart-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.line-chart-axis-label {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 11px;
+  fill: var(--text-tertiary);
+  letter-spacing: 0.04em;
+}
+
+.line-chart-tick-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  fill: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.line-chart-path {
+  transition: opacity var(--duration-base) var(--ease-in-out);
+}
+
+.line-chart-crosshair {
+  stroke: var(--text-tertiary);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.line-chart-legend-text {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 11px;
+  fill: var(--text-secondary);
+}

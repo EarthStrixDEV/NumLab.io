@@ -1,0 +1,109 @@
+/* ── LangSwitcher ────────────────────────────────────────────────────────────── */
+
+.lang-switcher {
+  position: relative;
+}
+
+/* Pill variant — for floating nav */
+.lang-btn-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.lang-btn-pill:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.lang-btn-pill svg {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+/* Sticky variant — for sticky nav */
+.lang-btn-sticky {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.lang-btn-sticky:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.lang-btn-sticky svg {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+/* Dropdown */
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 152px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  z-index: 200;
+  animation: lang-drop-in 0.1s ease;
+}
+
+@keyframes lang-drop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+}
+.lang-option:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.lang-option[data-active="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+.lang-option-check {
+  width: 14px;
+  height: 14px;
+  color: var(--sky);
+  flex-shrink: 0;
+}

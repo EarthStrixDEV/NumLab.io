@@ -1,0 +1,176 @@
+/* ─── HowToPlayDrawer ───────────────────────────────────────────────────────
+   All values use design tokens from :root. No custom hex values.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Wrapper — holds the pulse indicator on first visit */
+.htp-wrapper {
+  position: relative;
+}
+
+/* Sage-dot pulse on the drawer head when guide has not been seen */
+.htp-wrapper--pulse .drawer-head::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sage);
+  animation: htpPulse 2s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+
+/* Shift label content right so it doesn't overlap the pulse dot */
+.htp-wrapper--pulse .drawer-head {
+  padding-left: 28px;
+}
+
+@keyframes htpPulse {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50%       { opacity: 0.4; transform: translateY(-50%) scale(0.75); }
+}
+
+/* ─── Drawer body ─────────────────────────────────────────────────────────── */
+
+.htp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Intro paragraph */
+.htp-intro {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ─── Steps list ──────────────────────────────────────────────────────────── */
+
+.htp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: htp-counter;
+}
+
+.htp-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  counter-increment: htp-counter;
+}
+
+/* Icon container */
+.htp-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  margin-top: 1px; /* optical alignment with first line of text */
+}
+
+/* Accent color variants — subtle, not vibrant */
+.htp-icon--sky   { background: var(--sky-bg);   color: var(--sky); }
+.htp-icon--sage  { background: var(--sage-bg);  color: var(--sage); }
+.htp-icon--peach { background: var(--peach-bg); color: var(--peach); }
+
+/* Fallback numbered dot (no icon provided) */
+.htp-step-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: inherit;
+  line-height: 1;
+}
+
+/* Text content */
+.htp-step-content {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.htp-step-action {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.htp-step-sep {
+  color: var(--text-tertiary);
+  font-weight: 400;
+  margin: 0 1px;
+}
+
+.htp-step-effect {
+  color: var(--text-secondary);
+}
+
+/* ─── Notice section ──────────────────────────────────────────────────────── */
+
+.htp-notice {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.htp-notice-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0 0 8px;
+}
+
+/* Eyebrow prefix via CSS */
+.htp-notice-label::before {
+  content: '// ';
+}
+
+.htp-notice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.htp-notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.htp-notice-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sage);
+  flex-shrink: 0;
+  margin-top: 6px; /* optical center with first line */
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .htp-wrapper--pulse .drawer-head::before {
+    animation: none;
+    opacity: 1;
+  }
+}

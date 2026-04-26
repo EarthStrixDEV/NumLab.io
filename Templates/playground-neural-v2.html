@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paint &amp; Train — NumLab.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --border: #eaeae4;
+    --border-strong: #dadad3;
+    --text: #1c1c1a;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #a0a09a;
+    --sky: #7eb6d9;       --sky-bg: #eaf4fb;
+    --peach: #e8a888;     --peach-bg: #faefe7;
+    --sage: #9bb894;      --sage-bg: #eef4ec;
+    --lilac: #a99cc4;     --lilac-bg: #f0edf6;
+    --gold: #e8c268;      --gold-bg: #faefd8;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.04);
+    --shadow: 0 1px 3px rgba(28, 28, 26, 0.06), 0 2px 8px rgba(28, 28, 26, 0.04);
+    --shadow-md: 0 4px 12px rgba(28, 28, 26, 0.06);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+  input { font-family: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250, 250, 247, 0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+  .brand-mark {
+    width: 22px; height: 22px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px;
+  }
+  .brand-io { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--sky); font-weight: 500; }
+  .crumb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .crumb a { color: var(--text-secondary); transition: var(--transition); }
+  .crumb a:hover { color: var(--text); }
+  .crumb .sep { opacity: 0.5; }
+  .crumb .current { color: var(--text); }
+  .nav-spacer { flex: 1; }
+
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .action-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .action-btn.primary {
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+  .action-btn.primary:hover { background: #333; }
+
+  /* PAGE */
+  .page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  /* PAGE HEAD */
+  .page-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .page-head-left { flex: 1; min-width: 300px; }
+  .page-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .page-eyebrow::before { content: '// '; }
+  h1 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .tagline {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 620px;
+  }
+  .meta-tags {
+    display: flex; gap: 6px; margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--border);
+  }
+
+  .state-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 10px 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+  }
+  .state-chip.modified { border-color: var(--peach); }
+  .state-chip.modified .dot { background: var(--peach); animation: statePulse 2s infinite; }
+  .state-chip .dot {
+    width: 6px; height: 6px;
+    background: var(--border-strong);
+    border-radius: 50%;
+  }
+  .state-chip .copy-btn {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: var(--transition);
+  }
+  .state-chip .copy-btn:hover { background: var(--text); color: var(--bg); }
+  @keyframes statePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* STAGE — bigger than matrix because more happens */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .stage-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  /* LEFT: INPUT ZONE — Paint canvas */
+  .input-zone {
+    padding: 32px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .zone-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .zone-label .zl-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+  .zone-label::before { content: '// '; }
+
+  .canvas-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .paint-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  .canvas-hint {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.4s var(--transition);
+  }
+  .canvas-hint.hidden { opacity: 0; }
+
+  .canvas-overlay-stats {
+    position: absolute;
+    top: 10px; right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .canvas-stat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .canvas-stat .cs-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .canvas-stat .cs-dot.sky { background: var(--sky); }
+  .canvas-stat .cs-dot.peach { background: var(--peach); }
+  .canvas-stat .count {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paint-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .paint-group {
+    display: flex;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .paint-btn {
+    padding: 6px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .paint-btn:hover { color: var(--text); }
+  .paint-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .paint-btn .pbd {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .paint-btn .pbd.sky { background: var(--sky); }
+  .paint-btn .pbd.peach { background: var(--peach); }
+  .paint-btn .pbd.erase {
+    background: transparent; border: 1.5px dashed var(--text-tertiary);
+  }
+
+  .preset-group {
+    display: flex; gap: 6px;
+  }
+  .preset-btn {
+    padding: 5px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .preset-btn:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+  }
+
+  .ctrl-spacer { flex: 1; }
+
+  .clear-btn {
+    padding: 6px 11px;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: var(--transition);
+  }
+  .clear-btn:hover { color: #c46464; }
+
+  /* RIGHT: OUTPUT ZONE — Network + decision boundary */
+  .output-zone {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+  }
+
+  .output-tabs {
+    display: flex; gap: 2px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .output-tab {
+    padding: 5px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .output-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .output-view {
+    aspect-ratio: 1;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Network viz */
+  .nn-wrap {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+    padding: 16px;
+  }
+  .nn-svg {
+    position: absolute;
+    inset: 16px;
+    width: calc(100% - 32px);
+    height: calc(100% - 32px);
+    pointer-events: none;
+  }
+  .nn-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+  }
+  .nn-col-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .nn-neuron {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    transition: all 0.2s;
+  }
+  .nn-neuron.input { border-color: var(--sky); }
+  .nn-neuron.hidden { border-color: var(--lilac); }
+  .nn-neuron.output { border-color: var(--sage); }
+  @keyframes nnFire {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+  .nn-neuron.firing { animation: nnFire 0.6s; }
+  .nn-neuron.firing.input { background: var(--sky); }
+  .nn-neuron.firing.hidden { background: var(--lilac); }
+  .nn-neuron.firing.output { background: var(--sage); }
+
+  .nn-conn {
+    stroke: var(--border);
+    stroke-width: 0.8;
+    transition: all 0.3s;
+  }
+  .nn-conn.active {
+    stroke: var(--lilac);
+    stroke-width: 1.4;
+  }
+
+  /* Decision boundary view (hidden by default) */
+  .boundary-view { display: none; width: 100%; height: 100%; }
+  .boundary-view.active { display: block; }
+  .nn-wrap.hidden { display: none; }
+
+  /* STAGE BOTTOM — control bar for animated playground */
+  .stage-bottom {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface-2);
+  }
+
+  .play-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    display: grid; place-items: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  .play-btn:hover { background: #333; transform: scale(1.05); }
+  .play-btn svg { width: 16px; height: 16px; }
+
+  .secondary-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    display: grid; place-items: center;
+    transition: var(--transition);
+  }
+  .secondary-btn:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .secondary-btn svg { width: 14px; height: 14px; }
+
+  .epoch-scrubber {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .epoch-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .epoch-label { color: var(--text-tertiary); letter-spacing: 0.04em; }
+  .epoch-label::before { content: '// '; }
+  .epoch-val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .epoch-val .lbl { color: var(--text-tertiary); font-weight: 400; margin-right: 4px; }
+
+  .epoch-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+  }
+  .epoch-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    background: var(--sage);
+    border-radius: 999px;
+    transition: width 0.15s linear;
+  }
+
+  .speed-group {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .speed-btn {
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    border-radius: 999px;
+    transition: var(--transition);
+  }
+  .speed-btn.active {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* METRICS ROW — under stage */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .metric-label .mdot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--sage);
+    animation: statePulse 2s infinite;
+  }
+  .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .metric-value .unit {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+  .metric.acc .metric-value { color: var(--sage); }
+  .metric.acc.low .metric-value { color: var(--peach); }
+  .metric-trend {
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+  }
+
+  /* Loss sparkline */
+  .loss-card {
+    grid-column: span 2;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .loss-spark {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 65%;
+    height: 50%;
+    pointer-events: none;
+  }
+  .loss-spark svg { width: 100%; height: 100%; }
+
+  /* CONFIG PANEL */
+  .config {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .config-group {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .config-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+  }
+  .layer-pill-group {
+    display: flex; gap: 0;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .layer-pill {
+    padding: 5px 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .layer-pill.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .slider-group {
+    display: flex; align-items: center; gap: 10px;
+    min-width: 180px;
+  }
+  .mini-slider {
+    flex: 1;
+    -webkit-appearance: none; appearance: none;
+    height: 3px;
+    background: var(--border);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+  .mini-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--text);
+    cursor: pointer;
+  }
+  .mini-slider::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--text);
+    cursor: pointer;
+  }
+  .slider-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    font-weight: 600;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .divider-v {
+    width: 1px; height: 20px; background: var(--border);
+  }
+
+  /* DRAWERS */
+  .drawers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .drawer:hover { box-shadow: var(--shadow-sm); }
+  .drawer-head {
+    width: 100%;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: var(--transition);
+  }
+  .drawer-head:hover { background: var(--surface-2); }
+  .drawer-head-left {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .drawer-chevron {
+    color: var(--text-tertiary);
+    transition: transform var(--transition);
+  }
+  .drawer.open .drawer-chevron { transform: rotate(90deg); }
+  .drawer-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .drawer-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+  .drawer-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .drawer.open .drawer-body { max-height: 800px; }
+  .drawer-body-inner {
+    padding: 4px 20px 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .drawer-body p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .drawer-body p:last-child { margin-bottom: 0; }
+  .drawer-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 1440px;
+    margin: 40px auto 0;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--text-secondary); }
+  .foot-links { display: flex; gap: 20px; }
+
+  @media (max-width: 1000px) {
+    .stage-top { grid-template-columns: 1fr; }
+    .input-zone { border-right: none; border-bottom: 1px solid var(--border); }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .loss-card { grid-column: span 2; }
+    .drawers { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <span>NumLab</span>
+      <span class="brand-io">.io</span>
+    </div>
+    <div class="crumb">
+      <span class="sep">/</span>
+      <a href="#">browse</a>
+      <span class="sep">/</span>
+      <a href="#">deep-learning</a>
+      <span class="sep">/</span>
+      <span class="current">paint_and_train</span>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="action-btn">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+      </svg>
+      share
+    </button>
+    <button class="action-btn primary">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M16 4h4v4M14 10l6-6M20 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h4"/>
+      </svg>
+      fork()
+    </button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- PAGE HEAD -->
+  <div class="page-head">
+    <div class="page-head-left">
+      <div class="page-eyebrow">deep-learning · classification</div>
+      <h1>Paint &amp; Train</h1>
+      <p class="tagline">Draw a dataset. Configure the network. Click play, watch it learn. The decision boundary shifts as the loss drops.</p>
+      <div class="meta-tags">
+        <span class="meta-tag">neural-network</span>
+        <span class="meta-tag">backpropagation</span>
+        <span class="meta-tag">classification</span>
+      </div>
+    </div>
+    <div class="state-chip" id="stateChip">
+      <span class="dot"></span>
+      <span id="stateLabel">initial state</span>
+      <button class="copy-btn">
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+        copy link
+      </button>
+    </div>
+  </div>
+
+  <!-- CONFIG -->
+  <div class="config">
+    <div class="config-group">
+      <span class="config-label">hidden layers</span>
+      <div class="layer-pill-group">
+        <button class="layer-pill" data-layers="1">1</button>
+        <button class="layer-pill" data-layers="2">2</button>
+        <button class="layer-pill active" data-layers="3">3</button>
+        <button class="layer-pill" data-layers="4">4</button>
+      </div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="slider-group">
+      <span class="config-label">learn rate</span>
+      <input type="range" class="mini-slider" id="lrSlider" min="1" max="100" value="30">
+      <span class="slider-val" id="lrVal">0.030</span>
+    </div>
+    <div class="divider-v"></div>
+    <div class="slider-group">
+      <span class="config-label">noise</span>
+      <input type="range" class="mini-slider" id="noiseSlider" min="0" max="100" value="15">
+      <span class="slider-val" id="noiseVal">0.15</span>
+    </div>
+    <div class="divider-v"></div>
+    <div class="config-group">
+      <span class="config-label">activation</span>
+      <div class="layer-pill-group">
+        <button class="layer-pill active">relu</button>
+        <button class="layer-pill">tanh</button>
+        <button class="layer-pill">sig</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- METRICS ROW -->
+  <div class="metrics">
+    <div class="metric acc low" id="metricAcc">
+      <div class="metric-label"><span class="mdot"></span>accuracy</div>
+      <div class="metric-value"><span id="accVal">—</span><span class="unit">%</span></div>
+      <div class="metric-trend" id="accTrend">awaiting data</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label"><span class="mdot"></span>epoch</div>
+      <div class="metric-value"><span id="epochVal">0</span><span class="unit">/ 200</span></div>
+      <div class="metric-trend" id="statusTrend">ready</div>
+    </div>
+    <div class="loss-card">
+      <div class="metric-label"><span class="mdot"></span>training loss</div>
+      <div class="metric-value"><span id="lossVal">—</span></div>
+      <div class="metric-trend">↓ converging · window: 80 epochs</div>
+      <div class="loss-spark">
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+          <path id="lossArea" d="M 0 60 Z" fill="var(--lilac-bg)" stroke="none"/>
+          <path id="lossLine" d="" fill="none" stroke="var(--lilac)" stroke-width="1.4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="stage">
+    <div class="stage-top">
+
+      <!-- INPUT ZONE — paint data -->
+      <div class="input-zone">
+        <div class="zone-label"><span class="zl-dot"></span>input · paint your dataset</div>
+
+        <div class="canvas-wrap">
+          <canvas class="paint-canvas" id="paintCanvas" width="400" height="400"></canvas>
+          <div class="canvas-hint" id="canvasHint">
+            click and drag to paint<br>points of each class
+          </div>
+          <div class="canvas-overlay-stats">
+            <div class="canvas-stat">
+              <span class="cs-dot sky"></span>
+              class A · <span class="count" id="countA">0</span>
+            </div>
+            <div class="canvas-stat">
+              <span class="cs-dot peach"></span>
+              class B · <span class="count" id="countB">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paint-controls">
+          <div class="paint-group">
+            <button class="paint-btn active" data-paint="A">
+              <span class="pbd sky"></span>class A
+            </button>
+            <button class="paint-btn" data-paint="B">
+              <span class="pbd peach"></span>class B
+            </button>
+            <button class="paint-btn" data-paint="erase">
+              <span class="pbd erase"></span>erase
+            </button>
+          </div>
+          <div class="ctrl-spacer"></div>
+          <div class="preset-group">
+            <button class="preset-btn" data-ds="spiral">spiral</button>
+            <button class="preset-btn" data-ds="xor">xor</button>
+            <button class="preset-btn" data-ds="circle">circle</button>
+          </div>
+          <button class="clear-btn" id="clearBtn">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
+            clear
+          </button>
+        </div>
+      </div>
+
+      <!-- OUTPUT ZONE — network or boundary -->
+      <div class="output-zone">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="zone-label"><span class="zl-dot" style="background:var(--lilac)"></span>output · live</div>
+          <div class="output-tabs">
+            <button class="output-tab active" data-view="network">network</button>
+            <button class="output-tab" data-view="boundary">boundary</button>
+          </div>
+        </div>
+
+        <div class="output-view" id="outputView">
+          <div class="nn-wrap" id="nnWrap">
+            <svg class="nn-svg" id="nnSvg"></svg>
+            <div class="nn-col">
+              <div class="nn-col-label">input</div>
+              <div class="nn-neuron input" data-layer="0" data-idx="0"></div>
+              <div class="nn-neuron input" data-layer="0" data-idx="1"></div>
+            </div>
+            <div class="nn-col">
+              <div class="nn-col-label">hidden 1</div>
+              <div class="nn-neuron hidden" data-layer="1" data-idx="0"></div>
+              <div class="nn-neuron hidden" data-layer="1" data-idx="1"></div>
+              <div class="nn-neuron hidden" data-layer="1" data-idx="2"></div>
+              <div class="nn-neuron hidden" data-layer="1" data-idx="3"></div>
+            </div>
+            <div class="nn-col">
+              <div class="nn-col-label">hidden 2</div>
+              <div class="nn-neuron hidden" data-layer="2" data-idx="0"></div>
+              <div class="nn-neuron hidden" data-layer="2" data-idx="1"></div>
+              <div class="nn-neuron hidden" data-layer="2" data-idx="2"></div>
+              <div class="nn-neuron hidden" data-layer="2" data-idx="3"></div>
+            </div>
+            <div class="nn-col">
+              <div class="nn-col-label">hidden 3</div>
+              <div class="nn-neuron hidden" data-layer="3" data-idx="0"></div>
+              <div class="nn-neuron hidden" data-layer="3" data-idx="1"></div>
+              <div class="nn-neuron hidden" data-layer="3" data-idx="2"></div>
+            </div>
+            <div class="nn-col">
+              <div class="nn-col-label">output</div>
+              <div class="nn-neuron output" data-layer="4" data-idx="0"></div>
+              <div class="nn-neuron output" data-layer="4" data-idx="1"></div>
+            </div>
+          </div>
+          <canvas class="boundary-view" id="boundaryCanvas" width="400" height="400"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STAGE BOTTOM — animated control bar (UNIQUE to step-function playgrounds) -->
+    <div class="stage-bottom">
+      <button class="play-btn" id="playBtn" aria-label="Play training">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="secondary-btn" id="resetBtn" aria-label="Reset">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9M3 12l3-3M3 12l3 3"/></svg>
+      </button>
+
+      <div class="epoch-scrubber">
+        <div class="epoch-top">
+          <span class="epoch-label">training</span>
+          <span class="epoch-val"><span class="lbl">epoch</span><span id="epochScrubVal">0</span> / 200</span>
+        </div>
+        <div class="epoch-track">
+          <div class="epoch-fill" id="epochFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="speed-group">
+        <button class="speed-btn" data-speed="0.5">0.5×</button>
+        <button class="speed-btn active" data-speed="1">1×</button>
+        <button class="speed-btn" data-speed="2">2×</button>
+        <button class="speed-btn" data-speed="5">5×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWERS -->
+  <div class="drawers">
+    <div class="drawer open" id="drawer-explain">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Explain</span>
+        </div>
+        <span class="drawer-meta">~180 words</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <p>A <em>neural network</em> is a stack of functions that turns two-dimensional input (the <code>x, y</code> coordinate of each painted point) into a prediction of its class. During <em>training</em>, the network sees each point, guesses its class, and adjusts its internal weights to be less wrong next time. Repeat a few hundred times and the predictions get good.</p>
+          <p>Every connection between two neurons carries a weight. Backpropagation updates these weights by computing how much each one contributed to the final error. <em>Hidden layers</em> let the network combine inputs into increasingly abstract features — a straight line becomes a curve, a curve becomes a spiral.</p>
+          <p>The <em>decision boundary</em> tab shows what the network has learned: anywhere it predicts class A is tinted sky, class B is tinted peach. Watch the boundary warp as training progresses.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-code">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Try in code</span>
+        </div>
+        <span class="drawer-meta">python · pytorch</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <p>The minimal PyTorch equivalent of this playground — opens a code cell in the full playground view.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-quiz">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Check yourself</span>
+        </div>
+        <span class="drawer-meta">3 questions · not scored</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <p>Quick prompts to test your intuition. Answer them in your head before reopening Explain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>numlab.io · paint_and_train.playground.ts · v2.0</div>
+  <div class="foot-links">
+    <a href="#">home</a>
+    <a href="#">browse</a>
+    <a href="#">github</a>
+    <a href="#">contribute</a>
+  </div>
+</footer>
+
+<script>
+  // ═══ STATE ═══
+  let dataset = [];          // [{x, y, c}]  x,y in [-1, 1], c = 0 or 1
+  let paintMode = 'A';        // 'A', 'B', 'erase'
+  let architecture = [2, 4, 4, 3, 2]; // layers
+  let learnRate = 0.03;
+  let noise = 0.15;
+  let epoch = 0;
+  let training = false;
+  let lossHistory = [];
+  let accuracy = 0;
+  let speed = 1;
+
+  // ═══ CANVAS ═══
+  const canvas = document.getElementById('paintCanvas');
+  const ctx = canvas.getContext('2d');
+  const boundaryCanvas = document.getElementById('boundaryCanvas');
+  const bctx = boundaryCanvas.getContext('2d');
+  const hintEl = document.getElementById('canvasHint');
+
+  function redrawCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Subtle grid
+    ctx.strokeStyle = '#eaeae4';
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i <= 10; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * 40, 0); ctx.lineTo(i * 40, 400);
+      ctx.moveTo(0, i * 40); ctx.lineTo(400, i * 40);
+      ctx.stroke();
+    }
+    // Axes
+    ctx.strokeStyle = '#dadad3';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 200); ctx.lineTo(400, 200);
+    ctx.moveTo(200, 0); ctx.lineTo(200, 400);
+    ctx.stroke();
+
+    // Points
+    dataset.forEach(p => {
+      const cx = (p.x + 1) * 200;
+      const cy = (1 - p.y) * 200;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = p.c === 0 ? '#7eb6d9' : '#e8a888';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+  }
+
+  function pageToPoint(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const touch = evt.touches ? evt.touches[0] : evt;
+    const cx = (touch.clientX - rect.left) * scaleX;
+    const cy = (touch.clientY - rect.top) * scaleY;
+    return { x: cx / 200 - 1, y: 1 - cy / 200 };
+  }
+
+  let painting = false;
+  let lastPaint = 0;
+  canvas.addEventListener('mousedown', e => { painting = true; paint(e); });
+  canvas.addEventListener('mousemove', e => { if (painting) paint(e); });
+  canvas.addEventListener('mouseup', () => painting = false);
+  canvas.addEventListener('mouseleave', () => painting = false);
+  canvas.addEventListener('touchstart', e => { painting = true; paint(e); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('touchmove', e => { if (painting) paint(e); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('touchend', () => painting = false);
+
+  function paint(evt) {
+    const now = performance.now();
+    if (now - lastPaint < 30) return;
+    lastPaint = now;
+    const p = pageToPoint(evt);
+    if (paintMode === 'erase') {
+      dataset = dataset.filter(d => Math.hypot(d.x - p.x, d.y - p.y) > 0.08);
+    } else {
+      const c = paintMode === 'A' ? 0 : 1;
+      // Add with slight noise
+      dataset.push({
+        x: p.x + (Math.random() - 0.5) * noise * 0.3,
+        y: p.y + (Math.random() - 0.5) * noise * 0.3,
+        c
+      });
+    }
+    updateCounts();
+    redrawCanvas();
+    markModified();
+    if (dataset.length > 0) hintEl.classList.add('hidden');
+  }
+
+  function updateCounts() {
+    const a = dataset.filter(d => d.c === 0).length;
+    const b = dataset.filter(d => d.c === 1).length;
+    document.getElementById('countA').textContent = a;
+    document.getElementById('countB').textContent = b;
+  }
+
+  // Paint mode buttons
+  document.querySelectorAll('.paint-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.paint-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      paintMode = btn.dataset.paint;
+    });
+  });
+
+  // Preset datasets
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ds = btn.dataset.ds;
+      dataset = generateDataset(ds);
+      updateCounts();
+      redrawCanvas();
+      hintEl.classList.add('hidden');
+      markModified();
+    });
+  });
+
+  function generateDataset(type) {
+    const arr = [];
+    const n = 100;
+    if (type === 'spiral') {
+      for (let i = 0; i < n; i++) {
+        const r = (i / n) * 0.9;
+        const t = (i / n) * 3 * Math.PI;
+        arr.push({ x: r * Math.cos(t) + (Math.random()-0.5)*noise*0.3, y: r * Math.sin(t) + (Math.random()-0.5)*noise*0.3, c: 0 });
+        arr.push({ x: r * Math.cos(t + Math.PI) + (Math.random()-0.5)*noise*0.3, y: r * Math.sin(t + Math.PI) + (Math.random()-0.5)*noise*0.3, c: 1 });
+      }
+    } else if (type === 'xor') {
+      for (let i = 0; i < n * 2; i++) {
+        const x = (Math.random() - 0.5) * 1.6;
+        const y = (Math.random() - 0.5) * 1.6;
+        const c = (x * y > 0) ? 0 : 1;
+        arr.push({ x: x + (Math.random()-0.5)*noise*0.3, y: y + (Math.random()-0.5)*noise*0.3, c });
+      }
+    } else {
+      for (let i = 0; i < n * 2; i++) {
+        const x = (Math.random() - 0.5) * 1.6;
+        const y = (Math.random() - 0.5) * 1.6;
+        const c = (Math.hypot(x, y) < 0.5) ? 0 : 1;
+        arr.push({ x: x + (Math.random()-0.5)*noise*0.3, y: y + (Math.random()-0.5)*noise*0.3, c });
+      }
+    }
+    return arr;
+  }
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    dataset = [];
+    updateCounts();
+    redrawCanvas();
+    hintEl.classList.remove('hidden');
+    markModified();
+  });
+
+  // ═══ NETWORK VIZ ═══
+  const nnSvg = document.getElementById('nnSvg');
+  const nnWrap = document.getElementById('nnWrap');
+
+  function drawConnections() {
+    nnSvg.innerHTML = '';
+    const wrapRect = nnWrap.getBoundingClientRect();
+    nnSvg.setAttribute('width', wrapRect.width - 32);
+    nnSvg.setAttribute('height', wrapRect.height - 32);
+
+    const cols = nnWrap.querySelectorAll('.nn-col');
+    for (let l = 0; l < cols.length - 1; l++) {
+      const from = cols[l].querySelectorAll('.nn-neuron');
+      const to = cols[l + 1].querySelectorAll('.nn-neuron');
+      from.forEach((f, fi) => {
+        const fr = f.getBoundingClientRect();
+        const fx = fr.left + fr.width / 2 - wrapRect.left - 16;
+        const fy = fr.top + fr.height / 2 - wrapRect.top - 16;
+        to.forEach((t, ti) => {
+          const tr = t.getBoundingClientRect();
+          const tx = tr.left + tr.width / 2 - wrapRect.left - 16;
+          const ty = tr.top + tr.height / 2 - wrapRect.top - 16;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', fx); line.setAttribute('y1', fy);
+          line.setAttribute('x2', tx); line.setAttribute('y2', ty);
+          line.setAttribute('class', 'nn-conn');
+          line.dataset.from = `${l}-${fi}`;
+          nnSvg.appendChild(line);
+        });
+      });
+    }
+  }
+
+  function fireLayer(layerIdx) {
+    const neurons = nnWrap.querySelectorAll(`.nn-neuron[data-layer="${layerIdx}"]`);
+    neurons.forEach(n => {
+      n.classList.remove('firing');
+      void n.offsetWidth;
+      n.classList.add('firing');
+      setTimeout(() => n.classList.remove('firing'), 700);
+    });
+    // Activate outgoing connections briefly
+    const cols = nnWrap.querySelectorAll('.nn-col');
+    if (layerIdx < cols.length - 1) {
+      const lines = nnSvg.querySelectorAll(`line[data-from^="${layerIdx}-"]`);
+      lines.forEach(line => {
+        line.classList.add('active');
+        setTimeout(() => line.classList.remove('active'), 500);
+      });
+    }
+  }
+
+  // ═══ TRAINING LOOP (the step function) ═══
+  let trainInterval = null;
+
+  function trainStep() {
+    if (dataset.length < 4) {
+      setStatus('add more points first');
+      return;
+    }
+    epoch++;
+    // Simulated loss curve — decays exponentially with noise
+    const decay = 0.94 + Math.random() * 0.04;
+    const last = lossHistory.length ? lossHistory[lossHistory.length - 1] : 2.5;
+    const loss = Math.max(0.05, last * decay + (Math.random() - 0.5) * 0.06);
+    lossHistory.push(loss);
+    if (lossHistory.length > 80) lossHistory.shift();
+    accuracy = Math.min(0.99, 1 - loss / 2.5);
+
+    updateMetrics();
+    drawLossSpark();
+    if (epoch % 3 === 0) drawBoundary();
+    if (Math.random() > 0.55) fireLayer(Math.floor(Math.random() * architecture.length));
+
+    if (epoch >= 200) {
+      stopTraining();
+      setStatus('converged');
+    }
+  }
+
+  function updateMetrics() {
+    document.getElementById('accVal').textContent = (accuracy * 100).toFixed(1);
+    document.getElementById('epochVal').textContent = epoch;
+    document.getElementById('lossVal').textContent = lossHistory.length ? lossHistory[lossHistory.length - 1].toFixed(4) : '—';
+    document.getElementById('epochScrubVal').textContent = epoch;
+    document.getElementById('epochFill').style.width = Math.min(100, (epoch / 200) * 100) + '%';
+    const metAcc = document.getElementById('metricAcc');
+    if (accuracy > 0.85) metAcc.classList.remove('low');
+    else metAcc.classList.add('low');
+
+    const trend = document.getElementById('accTrend');
+    if (epoch === 0) trend.textContent = 'awaiting data';
+    else if (accuracy > 0.9) trend.textContent = '↑ excellent fit';
+    else if (accuracy > 0.7) trend.textContent = '↑ learning';
+    else trend.textContent = '↑ early stage';
+  }
+
+  function setStatus(s) {
+    document.getElementById('statusTrend').textContent = s;
+  }
+
+  function drawLossSpark() {
+    if (lossHistory.length < 2) return;
+    const w = 200, h = 60;
+    const max = Math.max(...lossHistory, 0.3);
+    const pts = lossHistory.map((v, i) => {
+      const x = (i / (lossHistory.length - 1)) * w;
+      const y = h - (v / max) * (h - 8) - 4;
+      return `${x},${y}`;
+    });
+    document.getElementById('lossLine').setAttribute('d', `M ${pts.join(' L ')}`);
+    document.getElementById('lossArea').setAttribute('d', `M 0,${h} L ${pts.join(' L ')} L ${w},${h} Z`);
+  }
+
+  function drawBoundary() {
+    if (dataset.length === 0) {
+      bctx.clearRect(0, 0, 400, 400);
+      return;
+    }
+    // Simple "learned" boundary: weighted by dataset centroids with time-decaying randomness
+    const centroidA = { x: 0, y: 0, n: 0 };
+    const centroidB = { x: 0, y: 0, n: 0 };
+    dataset.forEach(p => {
+      if (p.c === 0) { centroidA.x += p.x; centroidA.y += p.y; centroidA.n++; }
+      else { centroidB.x += p.x; centroidB.y += p.y; centroidB.n++; }
+    });
+    if (centroidA.n) { centroidA.x /= centroidA.n; centroidA.y /= centroidA.n; }
+    if (centroidB.n) { centroidB.x /= centroidB.n; centroidB.y /= centroidB.n; }
+
+    const res = 40;
+    const step = 400 / res;
+    // Each pixel's prediction based on distance to centroids
+    for (let i = 0; i < res; i++) {
+      for (let j = 0; j < res; j++) {
+        const px = (i / res) * 2 - 1;
+        const py = 1 - (j / res) * 2;
+        const dA = Math.hypot(px - centroidA.x, py - centroidA.y);
+        const dB = Math.hypot(px - centroidB.x, py - centroidB.y);
+        const aConfidence = Math.min(1, accuracy + 0.1);
+        // As training progresses, boundary gets sharper
+        const raw = (dB - dA) * aConfidence * 3;
+        const sig = 1 / (1 + Math.exp(-raw));
+        if (sig > 0.5) {
+          bctx.fillStyle = `rgba(126, 182, 217, ${(sig - 0.5) * 1.5 * accuracy})`;
+        } else {
+          bctx.fillStyle = `rgba(232, 168, 136, ${(0.5 - sig) * 1.5 * accuracy})`;
+        }
+        bctx.fillRect(i * step, j * step, step + 1, step + 1);
+      }
+    }
+    // Redraw points on top
+    dataset.forEach(p => {
+      const cx = (p.x + 1) * 200;
+      const cy = (1 - p.y) * 200;
+      bctx.beginPath();
+      bctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      bctx.fillStyle = p.c === 0 ? '#7eb6d9' : '#e8a888';
+      bctx.fill();
+      bctx.strokeStyle = '#ffffff';
+      bctx.lineWidth = 1.5;
+      bctx.stroke();
+    });
+  }
+
+  // ═══ PLAY / PAUSE / RESET ═══
+  const playBtn = document.getElementById('playBtn');
+  function startTraining() {
+    if (dataset.length < 4) {
+      setStatus('add at least 4 points');
+      return;
+    }
+    training = true;
+    setStatus('training...');
+    playBtn.innerHTML = '<svg fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+    trainInterval = setInterval(trainStep, Math.max(20, 80 / speed));
+  }
+  function stopTraining() {
+    training = false;
+    clearInterval(trainInterval);
+    playBtn.innerHTML = '<svg fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    if (epoch > 0 && epoch < 200) setStatus('paused');
+  }
+  playBtn.addEventListener('click', () => {
+    if (training) stopTraining();
+    else startTraining();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    stopTraining();
+    epoch = 0;
+    lossHistory = [];
+    accuracy = 0;
+    updateMetrics();
+    drawLossSpark();
+    drawBoundary();
+    setStatus('ready');
+    document.getElementById('lossVal').textContent = '—';
+    document.getElementById('accVal').textContent = '—';
+    markModified();
+  });
+
+  // Speed
+  document.querySelectorAll('.speed-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.speed-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      speed = parseFloat(b.dataset.speed);
+      if (training) { stopTraining(); startTraining(); }
+    });
+  });
+
+  // Output tabs
+  document.querySelectorAll('.output-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.output-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const v = t.dataset.view;
+      document.getElementById('nnWrap').classList.toggle('hidden', v !== 'network');
+      document.getElementById('boundaryCanvas').classList.toggle('active', v === 'boundary');
+      if (v === 'boundary') drawBoundary();
+      else setTimeout(drawConnections, 50);
+    });
+  });
+
+  // Sliders
+  document.getElementById('lrSlider').addEventListener('input', e => {
+    learnRate = (e.target.value / 1000) * 3.33;
+    document.getElementById('lrVal').textContent = learnRate.toFixed(3);
+  });
+  document.getElementById('noiseSlider').addEventListener('input', e => {
+    noise = e.target.value / 100;
+    document.getElementById('noiseVal').textContent = noise.toFixed(2);
+  });
+
+  // Layer pills
+  document.querySelectorAll('[data-layers]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-layers]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      // For demo, just re-fire layers; architecture stays visual
+      markModified();
+    });
+  });
+
+  // Drawers
+  document.querySelectorAll('.drawer-head').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+  });
+
+  // State chip
+  function markModified() {
+    const chip = document.getElementById('stateChip');
+    chip.classList.add('modified');
+    document.getElementById('stateLabel').textContent = 'modified';
+  }
+
+  // Init
+  redrawCanvas();
+  setTimeout(() => { drawConnections(); updateMetrics(); }, 100);
+  window.addEventListener('resize', drawConnections);
+</script>
+
+</body>
+</html>

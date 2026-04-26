@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NumLab.io — See it happen. Touch it. Understand.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --border: #eaeae4;
+    --border-strong: #dadad3;
+    --text: #1c1c1a;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #a0a09a;
+    --sky: #7eb6d9;       --sky-bg: #eaf4fb;
+    --peach: #e8a888;     --peach-bg: #faefe7;
+    --sage: #9bb894;      --sage-bg: #eef4ec;
+    --lilac: #a99cc4;     --lilac-bg: #f0edf6;
+    --gold: #e8c268;      --gold-bg: #faefd8;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.04);
+    --shadow: 0 1px 3px rgba(28, 28, 26, 0.06), 0 2px 8px rgba(28, 28, 26, 0.04);
+    --shadow-md: 0 4px 12px rgba(28, 28, 26, 0.06);
+    --shadow-lg: 0 12px 32px rgba(28, 28, 26, 0.1);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+  }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ═══════ NAV ═══════ */
+  nav {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 8px 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+  .brand-mark {
+    width: 22px; height: 22px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px;
+  }
+  .brand-name { letter-spacing: -0.02em; }
+  .brand-io {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sky);
+    font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-cta {
+    padding: 7px 14px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .nav-cta:hover { background: #333; }
+
+  /* ═══════ HERO ═══════ */
+  .hero {
+    padding: 120px 24px 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Subtle background grain */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 10%, var(--sky-bg) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, var(--peach-bg) 0%, transparent 45%);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero-head {
+    max-width: 860px;
+    margin-bottom: 48px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 18px; height: 1px;
+    background: var(--text-tertiary);
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1.hero-title {
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+  .hero-title .touch {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-title .touch::after {
+    content: '';
+    position: absolute;
+    bottom: 6px; left: 0; right: 0;
+    height: 12px;
+    background: var(--peach-bg);
+    z-index: -1;
+    transform: skew(-3deg);
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .hero-sub code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .hero-actions {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 12px 20px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius);
+    font-weight: 500; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .btn-ghost:hover { color: var(--sky); }
+
+  /* ═══════ HERO DEMO: MATRIX (big, central, the whole point) ═══════ */
+  .hero-stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .stage-label {
+    position: absolute;
+    top: 16px; left: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+  .stage-label::before { content: '// '; }
+
+  .stage-tabs {
+    position: absolute;
+    top: 16px; right: 20px;
+    display: flex; gap: 4px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .stage-tab {
+    padding: 5px 11px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-tertiary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .stage-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .stage-tab:hover:not(.active) { color: var(--text-secondary); }
+
+  .demo-stage {
+    margin-top: 36px;
+  }
+
+  /* ── Matrix Multiply Demo ── */
+  .matrix-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    min-height: 260px;
+  }
+
+  .matrix-block {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+  }
+
+  .matrix-label {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+
+  .matrix-bracket {
+    font-family: 'Inter', sans-serif;
+    font-size: 80px;
+    font-weight: 200;
+    line-height: 0.7;
+    color: var(--text-secondary);
+  }
+
+  .matrix-cells {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    padding: 4px 0;
+  }
+
+  .mcell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    width: 48px;
+    padding: 8px 4px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .mcell:hover {
+    background: var(--surface-2);
+    border-bottom-color: var(--border-strong);
+  }
+  .mcell:focus {
+    background: var(--sky-bg);
+    border-bottom-color: var(--sky);
+    border-bottom-width: 1.5px;
+  }
+  .mcell.col-i { color: #b06e4f; }
+  .mcell.col-j { color: #3a7ba6; }
+
+  .mcell-out {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    width: 56px;
+    padding: 8px 4px;
+    text-align: center;
+    color: var(--text);
+    transition: var(--transition);
+    border-radius: 4px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .mcell-out:hover {
+    background: var(--sage-bg);
+  }
+  .mcell-out.highlighted {
+    background: var(--sage-bg);
+    box-shadow: 0 0 0 1.5px var(--sage);
+  }
+
+  .matrix-row-hl {
+    background: rgba(232, 168, 136, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(232, 168, 136, 0.3);
+    border-radius: 4px;
+  }
+  .matrix-col-hl {
+    background: rgba(126, 182, 217, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(126, 182, 217, 0.3);
+    border-radius: 4px;
+  }
+
+  .matrix-op {
+    font-size: 32px;
+    color: var(--text-tertiary);
+    font-weight: 300;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .dotprod-hint {
+    margin-top: 20px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-height: 20px;
+    transition: opacity var(--transition);
+    font-variant-numeric: tabular-nums;
+  }
+  .dotprod-hint.dim { opacity: 0.4; }
+  .dotprod-hint .num-i { color: #b06e4f; font-weight: 600; }
+  .dotprod-hint .num-j { color: #3a7ba6; font-weight: 600; }
+  .dotprod-hint .num-result { color: var(--text); font-weight: 700; }
+
+  /* ═══════ PHILOSOPHY STRIP ═══════ */
+  .philosophy {
+    max-width: 1280px;
+    margin: 80px auto 0;
+    padding: 0 24px;
+  }
+  .phil-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .phil-item h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .phil-item h3 .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+  .phil-item p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* ═══════ POPULAR PLAYGROUNDS ═══════ */
+  .popular {
+    max-width: 1280px;
+    margin: 80px auto 0;
+    padding: 0 24px;
+  }
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-eyebrow::before { content: '// '; }
+  .section-head h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .section-head-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex; align-items: center; gap: 6px;
+    padding-bottom: 6px;
+    transition: var(--transition);
+  }
+  .section-head-link:hover { color: var(--text); gap: 10px; }
+
+  .popular-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .pg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+  .pg-thumb {
+    height: 140px;
+    display: grid; place-items: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .pg-thumb.sky  { background: var(--sky-bg); }
+  .pg-thumb.peach { background: var(--peach-bg); }
+  .pg-thumb.sage { background: var(--sage-bg); }
+  .pg-thumb.lilac { background: var(--lilac-bg); }
+
+  .pg-thumb-viz {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+  }
+
+  /* Thumb: matrix mini */
+  .thumb-matrix {
+    display: flex; align-items: center; gap: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3a7ba6;
+  }
+  .thumb-matrix .b { font-size: 38px; font-weight: 200; color: var(--text-secondary); line-height: 0.7; }
+  .thumb-matrix .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+
+  /* Thumb: bars */
+  .thumb-bars {
+    display: flex; align-items: end; gap: 3px; height: 64px;
+  }
+  .thumb-bars .b {
+    width: 8px; background: var(--peach); border-radius: 2px 2px 0 0;
+  }
+
+  /* Thumb: neural */
+  .thumb-neural {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .thumb-neural .col {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .thumb-neural .n {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--lilac);
+    background: var(--surface);
+  }
+  .thumb-neural .n.fill { background: var(--lilac); }
+
+  /* Thumb: graph */
+  .thumb-graph svg { width: 100px; height: 60px; }
+
+  .pg-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .pg-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .pg-tagline {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .pg-tags {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pg-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 7px;
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ═══════ MANIFESTO ═══════ */
+  .manifesto {
+    max-width: 900px;
+    margin: 100px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .manifesto h2 {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 24px;
+  }
+  .manifesto h2 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+    text-align: left;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .mani-cell {
+    background: var(--surface);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mani-cell.no {
+    background: var(--surface-2);
+  }
+  .mani-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .mani-label.no { color: #c46464; }
+  .mani-label.yes { color: var(--sage); }
+  .mani-text {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .mani-text.strike {
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--text-tertiary);
+  }
+
+  /* ═══════ FOOTER ═══════ */
+  footer {
+    max-width: 1280px;
+    margin: 100px auto 0;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer a { color: var(--text-secondary); transition: var(--transition); }
+  footer a:hover { color: var(--text); }
+  .foot-links { display: flex; gap: 20px; }
+
+  /* ═══════ RESPONSIVE ═══════ */
+  @media (max-width: 900px) {
+    .popular-grid { grid-template-columns: repeat(2, 1fr); }
+    .phil-grid { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
+    .manifesto-grid { grid-template-columns: 1fr; }
+    .matrix-grid { gap: 16px; }
+    .matrix-bracket { font-size: 60px; }
+    .mcell, .mcell-out { font-size: 15px; width: 40px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <span class="brand-name">NumLab</span>
+    <span class="brand-io">.io</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">browse</a>
+    <a href="#">about</a>
+    <a href="#">github</a>
+  </div>
+  <a href="#" class="nav-cta">
+    start()
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-head">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      thirty playgrounds · no lessons · no logins
+    </div>
+    <h1 class="hero-title">
+      See it happen.<br>
+      <span class="touch">Touch it.</span> Understand.
+    </h1>
+    <p class="hero-sub">
+      A library of interactive playgrounds for CS and math. Edit <code>A</code>, watch <code>A × B</code> recompute. Paint data, train a network. No paths, no streaks. Just toys that explain themselves.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        browse playgrounds
+      </a>
+      <a href="#" class="btn-ghost">
+        how it works
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO STAGE — live matrix demo -->
+  <div class="hero-stage">
+    <div class="stage-label">live_demo · matrix_multiply.playground.ts</div>
+    <div class="stage-tabs">
+      <button class="stage-tab active">matrix</button>
+      <button class="stage-tab">sort</button>
+      <button class="stage-tab">neural</button>
+    </div>
+
+    <div class="demo-stage">
+      <div class="matrix-grid">
+        <!-- A -->
+        <div class="matrix-block">
+          <span class="matrix-label">A</span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells" id="matA">
+            <input class="mcell" type="number" value="1" data-r="0" data-c="0">
+            <input class="mcell" type="number" value="2" data-r="0" data-c="1">
+            <input class="mcell" type="number" value="3" data-r="1" data-c="0">
+            <input class="mcell" type="number" value="4" data-r="1" data-c="1">
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+
+        <div class="matrix-op">×</div>
+
+        <!-- B -->
+        <div class="matrix-block">
+          <span class="matrix-label">B</span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells" id="matB">
+            <input class="mcell" type="number" value="5" data-r="0" data-c="0">
+            <input class="mcell" type="number" value="6" data-r="0" data-c="1">
+            <input class="mcell" type="number" value="7" data-r="1" data-c="0">
+            <input class="mcell" type="number" value="8" data-r="1" data-c="1">
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+
+        <div class="matrix-op">=</div>
+
+        <!-- C = A × B -->
+        <div class="matrix-block">
+          <span class="matrix-label">A × B</span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells" id="matC">
+            <div class="mcell-out" data-r="0" data-c="0">19</div>
+            <div class="mcell-out" data-r="0" data-c="1">22</div>
+            <div class="mcell-out" data-r="1" data-c="0">43</div>
+            <div class="mcell-out" data-r="1" data-c="1">50</div>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+
+      <div class="dotprod-hint dim" id="hint">
+        hover an output cell to see the dot product
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY STRIP -->
+<section class="philosophy">
+  <div class="phil-grid">
+    <div class="phil-item">
+      <h3><span class="num">01</span>No progression</h3>
+      <p>No lesson 1, 2, 3. No locks, no streaks, no "you're on a roll". Open what you want, close it when done.</p>
+    </div>
+    <div class="phil-item">
+      <h3><span class="num">02</span>No reading</h3>
+      <p>Text is collapsed by default. If you want context, tap to read it. If the toy already makes sense, leave.</p>
+    </div>
+    <div class="phil-item">
+      <h3><span class="num">03</span>No accounts</h3>
+      <p>No signup. No tracking. Share configurations as URLs. Your state lives in the link, not in our database.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR PLAYGROUNDS -->
+<section class="popular">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow">most visited</div>
+      <h2>Start with one of these</h2>
+    </div>
+    <a href="#" class="section-head-link">
+      all thirty →
+    </a>
+  </div>
+
+  <div class="popular-grid">
+    <!-- Matrix Multiply -->
+    <div class="pg-card">
+      <div class="pg-thumb sky">
+        <div class="pg-thumb-viz">
+          <div class="thumb-matrix">
+            <span class="b">[</span>
+            <div class="cells">
+              <span>1</span><span>2</span><span>3</span><span>4</span>
+            </div>
+            <span class="b">]</span>
+          </div>
+        </div>
+      </div>
+      <div class="pg-body">
+        <div class="pg-title">Matrix Multiplication</div>
+        <div class="pg-tagline">Edit A and B. Watch A×B compute, cell by cell.</div>
+        <div class="pg-tags">
+          <span class="pg-tag">math</span>
+          <span class="pg-tag">linear-algebra</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sort Race -->
+    <div class="pg-card">
+      <div class="pg-thumb peach">
+        <div class="pg-thumb-viz">
+          <div class="thumb-bars">
+            <div class="b" style="height:30%"></div>
+            <div class="b" style="height:60%"></div>
+            <div class="b" style="height:20%"></div>
+            <div class="b" style="height:85%"></div>
+            <div class="b" style="height:45%"></div>
+            <div class="b" style="height:70%"></div>
+            <div class="b" style="height:35%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pg-body">
+        <div class="pg-title">Sort Race</div>
+        <div class="pg-tagline">Four algorithms. Same data. Watch them compete live.</div>
+        <div class="pg-tags">
+          <span class="pg-tag">algorithms</span>
+          <span class="pg-tag">sorting</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paint & Train -->
+    <div class="pg-card">
+      <div class="pg-thumb lilac">
+        <div class="pg-thumb-viz">
+          <div class="thumb-neural">
+            <div class="col">
+              <div class="n fill"></div>
+              <div class="n"></div>
+            </div>
+            <div class="col">
+              <div class="n"></div>
+              <div class="n fill"></div>
+              <div class="n"></div>
+              <div class="n"></div>
+            </div>
+            <div class="col">
+              <div class="n fill"></div>
+              <div class="n"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pg-body">
+        <div class="pg-title">Paint &amp; Train</div>
+        <div class="pg-tagline">Draw data. Configure the net. Watch it learn in real time.</div>
+        <div class="pg-tags">
+          <span class="pg-tag">deep-learning</span>
+          <span class="pg-tag">classification</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transform Plane -->
+    <div class="pg-card">
+      <div class="pg-thumb sage">
+        <div class="pg-thumb-viz">
+          <svg width="90" height="70" viewBox="-45 -35 90 70">
+            <defs>
+              <marker id="ari" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8a888"/>
+              </marker>
+              <marker id="arj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#7eb6d9"/>
+              </marker>
+            </defs>
+            <g opacity="0.35">
+              <line x1="-40" y1="-10" x2="40" y2="-10" stroke="#9bb894" stroke-width="0.5"/>
+              <line x1="-40" y1="10" x2="40" y2="10" stroke="#9bb894" stroke-width="0.5"/>
+              <line x1="-10" y1="-30" x2="-10" y2="30" stroke="#9bb894" stroke-width="0.5"/>
+              <line x1="10" y1="-30" x2="10" y2="30" stroke="#9bb894" stroke-width="0.5"/>
+            </g>
+            <line x1="-40" y1="0" x2="40" y2="0" stroke="#dadad3"/>
+            <line x1="0" y1="-30" x2="0" y2="30" stroke="#dadad3"/>
+            <line x1="0" y1="0" x2="20" y2="-5" stroke="#e8a888" stroke-width="2" marker-end="url(#ari)"/>
+            <line x1="0" y1="0" x2="5" y2="-20" stroke="#7eb6d9" stroke-width="2" marker-end="url(#arj)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="pg-body">
+        <div class="pg-title">Transform Plane</div>
+        <div class="pg-tagline">Rotate, scale, shear. Drag basis vectors to warp space.</div>
+        <div class="pg-tags">
+          <span class="pg-tag">math</span>
+          <span class="pg-tag">transformation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="section-eyebrow">the discipline</div>
+  <h2>
+    We make toys.<br>
+    <em>Everything else is a distraction.</em>
+  </h2>
+
+  <div class="manifesto-grid">
+    <div class="mani-cell no">
+      <div class="mani-label no">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        removed
+      </div>
+      <div class="mani-text strike">Learning paths</div>
+    </div>
+    <div class="mani-cell">
+      <div class="mani-label yes">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        in v2.0
+      </div>
+      <div class="mani-text">Open any playground, any order</div>
+    </div>
+
+    <div class="mani-cell no">
+      <div class="mani-label no">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        removed
+      </div>
+      <div class="mani-text strike">Progress tracking &amp; streaks</div>
+    </div>
+    <div class="mani-cell">
+      <div class="mani-label yes">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        in v2.0
+      </div>
+      <div class="mani-text">Shareable URLs carry your state</div>
+    </div>
+
+    <div class="mani-cell no">
+      <div class="mani-label no">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        removed
+      </div>
+      <div class="mani-text strike">Walls of introduction text</div>
+    </div>
+    <div class="mani-cell">
+      <div class="mani-label yes">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        in v2.0
+      </div>
+      <div class="mani-text">Explain drawer — opt-in, on demand</div>
+    </div>
+
+    <div class="mani-cell no">
+      <div class="mani-label no">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        removed
+      </div>
+      <div class="mani-text strike">Quizzes you must pass</div>
+    </div>
+    <div class="mani-cell">
+      <div class="mani-label yes">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        in v2.0
+      </div>
+      <div class="mani-text">Check-yourself drawer — not scored</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>numlab.io · MIT &amp; CC BY-SA · v2.0</div>
+  <div class="foot-links">
+    <a href="#">github</a>
+    <a href="#">contribute</a>
+    <a href="#">license</a>
+    <a href="#">rss</a>
+  </div>
+</footer>
+
+<script>
+  // ═══ Matrix multiply live ═══
+  const A = [[1, 2], [3, 4]];
+  const B = [[5, 6], [7, 8]];
+  const hintEl = document.getElementById('hint');
+
+  function mul() {
+    const C = [[0,0],[0,0]];
+    for (let i = 0; i < 2; i++)
+      for (let j = 0; j < 2; j++)
+        C[i][j] = A[i][0]*B[0][j] + A[i][1]*B[1][j];
+    return C;
+  }
+
+  function tag(cell, klass) {
+    if (klass === 'col-i') cell.classList.add('col-i');
+    else if (klass === 'col-j') cell.classList.add('col-j');
+  }
+
+  // Initial color tag: in A, col 0 is "i" (peach), col 1 is "j" (sky)
+  document.querySelectorAll('#matA .mcell').forEach(c => {
+    if (c.dataset.c === '0') c.classList.add('col-i');
+    else c.classList.add('col-j');
+  });
+  document.querySelectorAll('#matB .mcell').forEach(c => {
+    if (c.dataset.r === '0') c.classList.add('col-i');
+    else c.classList.add('col-j');
+  });
+
+  function render() {
+    const C = mul();
+    document.querySelectorAll('#matC .mcell-out').forEach(el => {
+      const r = +el.dataset.r, c = +el.dataset.c;
+      if (+el.textContent !== C[r][c]) {
+        el.textContent = C[r][c];
+        el.style.transform = 'scale(1.15)';
+        setTimeout(() => el.style.transform = '', 200);
+      }
+    });
+  }
+
+  document.querySelectorAll('#matA .mcell').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const r = +e.target.dataset.r, c = +e.target.dataset.c;
+      A[r][c] = +e.target.value || 0;
+      render();
+    });
+  });
+  document.querySelectorAll('#matB .mcell').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const r = +e.target.dataset.r, c = +e.target.dataset.c;
+      B[r][c] = +e.target.value || 0;
+      render();
+    });
+  });
+
+  // Hover: highlight corresponding row of A and col of B
+  document.querySelectorAll('.mcell-out').forEach(out => {
+    out.addEventListener('mouseenter', () => {
+      const r = +out.dataset.r, c = +out.dataset.c;
+      // Highlight row of A
+      document.querySelectorAll(`#matA .mcell[data-r="${r}"]`).forEach(cell => cell.classList.add('matrix-row-hl'));
+      // Highlight col of B
+      document.querySelectorAll(`#matB .mcell[data-c="${c}"]`).forEach(cell => cell.classList.add('matrix-col-hl'));
+      out.classList.add('highlighted');
+      // Update hint
+      const prod = mul()[r][c];
+      hintEl.classList.remove('dim');
+      hintEl.innerHTML = `C[${r}][${c}] = <span class="num-i">${A[r][0]}</span>×<span class="num-j">${B[0][c]}</span> + <span class="num-i">${A[r][1]}</span>×<span class="num-j">${B[1][c]}</span> = <span class="num-result">${prod}</span>`;
+    });
+    out.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.matrix-row-hl').forEach(e => e.classList.remove('matrix-row-hl'));
+      document.querySelectorAll('.matrix-col-hl').forEach(e => e.classList.remove('matrix-col-hl'));
+      out.classList.remove('highlighted');
+      hintEl.classList.add('dim');
+      hintEl.innerHTML = 'hover an output cell to see the dot product';
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>

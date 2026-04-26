@@ -1,0 +1,41 @@
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.state-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.state-chip.copied {
+  background: var(--sage-bg);
+  border-color: var(--sage);
+  color: #2d4024;
+}
+.state-chip .state-dot {
+  background: var(--peach);
+  animation: pulse 2s infinite;
+}
+.state-chip.copied .state-dot {
+  background: var(--sage);
+  animation: none;
+}
+.state-chip .sep {
+  opacity: 0.4;
+}
+.state-chip .copy-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

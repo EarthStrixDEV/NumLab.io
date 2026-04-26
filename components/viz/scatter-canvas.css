@@ -1,0 +1,16 @@
+/* ─── ScatterCanvas ─────────────────────────────────────────────────────────── */
+
+.scatter-canvas {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  user-select: none;
+}
+
+.scatter-canvas circle {
+  transition: r var(--duration-fast) var(--ease-out);
+}
+
+.scatter-canvas circle:hover {
+  r: 7;
+}

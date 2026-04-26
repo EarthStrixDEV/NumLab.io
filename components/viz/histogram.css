@@ -1,0 +1,14 @@
+/* ─── Histogram ──────────────────────────────────────────────────────────────── */
+
+.histogram-svg {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.histogram-svg rect[aria-label] {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.histogram-svg rect[aria-label]:hover {
+  opacity: 1;
+}

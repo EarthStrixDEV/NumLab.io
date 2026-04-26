@@ -1,0 +1,82 @@
+/* ─── Interaction polish utilities ──────────────────────────────────────────
+   Shared animation/transition helpers for playgrounds.
+   All values use design tokens. No custom hex values.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── .flashing ──────────────────────────────────────────────────────────── */
+/*
+ * Subtle scale + sage-tint pulse for 200ms after a value changes.
+ * Usage: add `flashing` class conditionally via useFlashOnChange().
+ */
+.flashing {
+  animation: flashPulse 200ms var(--ease-out) forwards;
+}
+
+@keyframes flashPulse {
+  0%   { transform: scale(1);    background-color: transparent; }
+  30%  { transform: scale(1.15); background-color: var(--sage-bg); }
+  100% { transform: scale(1);    background-color: transparent; }
+}
+
+/* ─── .hover-lift ────────────────────────────────────────────────────────── */
+/*
+ * Subtle upward translate + shadow lift on hover.
+ * Safe to add to cards, buttons, viz panels.
+ */
+.hover-lift {
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── .idle-breath ───────────────────────────────────────────────────────── */
+/*
+ * Very gentle scale breath for a focal visualization element when the
+ * playground has been idle for a moment. Apply programmatically after
+ * a few seconds of no user input; remove on next interaction.
+ */
+.idle-breath {
+  animation: idleBreath 3s var(--ease-in-out) infinite;
+  transform-origin: center;
+}
+
+@keyframes idleBreath {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.02); }
+}
+
+/* ─── .hover-suggest ─────────────────────────────────────────────────────── */
+/*
+ * Wrapper used by HoverSuggest — needs relative positioning for the
+ * absolute-positioned Hint child.
+ */
+.hover-suggest {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+/*
+ * Zero out ALL animation durations.
+ * This single block covers flashing, hover-lift, idle-breath, and any
+ * downstream CSS animations on this stylesheet.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .flashing {
+    animation-duration: 0.01ms !important;
+  }
+  .hover-lift {
+    transition: none;
+  }
+  .hover-lift:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .idle-breath {
+    animation-duration: 0.01ms !important;
+  }
+}

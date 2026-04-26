@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Multiplication — NumLab.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --border: #eaeae4;
+    --border-strong: #dadad3;
+    --text: #1c1c1a;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #a0a09a;
+    --sky: #7eb6d9;       --sky-bg: #eaf4fb;
+    --peach: #e8a888;     --peach-bg: #faefe7;
+    --sage: #9bb894;      --sage-bg: #eef4ec;
+    --lilac: #a99cc4;     --lilac-bg: #f0edf6;
+    --gold: #e8c268;      --gold-bg: #faefd8;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.04);
+    --shadow: 0 1px 3px rgba(28, 28, 26, 0.06), 0 2px 8px rgba(28, 28, 26, 0.04);
+    --shadow-md: 0 4px 12px rgba(28, 28, 26, 0.06);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+  input { font-family: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250, 250, 247, 0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+  .brand-mark {
+    width: 22px; height: 22px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px;
+  }
+  .brand-io { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--sky); font-weight: 500; }
+  .crumb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .crumb a { color: var(--text-secondary); transition: var(--transition); }
+  .crumb a:hover { color: var(--text); }
+  .crumb .sep { opacity: 0.5; }
+  .crumb .current { color: var(--text); }
+  .nav-spacer { flex: 1; }
+
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .action-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .action-btn.primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .action-btn.primary:hover { background: #333; }
+
+  /* PAGE */
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* PAGE HEAD */
+  .page-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .page-head-left { flex: 1; min-width: 300px; }
+  .page-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .page-eyebrow::before { content: '// '; }
+  h1 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .tagline {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 600px;
+  }
+  .meta-tags {
+    display: flex; gap: 6px; margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--border);
+  }
+
+  .page-head-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .state-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 10px 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+  .state-chip.modified { border-color: var(--peach); }
+  .state-chip.modified .dot { background: var(--peach); animation: statePulse 2s infinite; }
+  .state-chip .dot {
+    width: 6px; height: 6px;
+    background: var(--border-strong);
+    border-radius: 50%;
+  }
+  .state-chip .copy-btn {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .state-chip .copy-btn:hover { background: var(--text); color: var(--bg); }
+  .state-chip.copied .copy-btn { background: var(--sage); color: #2d4024; }
+  @keyframes statePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* STAGE */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle grid background on stage */
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stage-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats-float {
+    position: absolute;
+    top: 20px; right: 24px;
+    display: flex; flex-direction: column; gap: 6px;
+    z-index: 2;
+  }
+  .stat-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 10px 5px 9px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .stat-pill .sdot {
+    width: 5px; height: 5px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: statePulse 2s infinite;
+  }
+  .stat-pill .val {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* MATRIX COMPOSITION */
+  .matrix-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    min-height: 300px;
+  }
+
+  .matrix-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+  }
+
+  .matrix-label {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  .matrix-label em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .matrix-dims {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  .matrix-bracket {
+    font-family: 'Inter', sans-serif;
+    font-size: 96px;
+    font-weight: 200;
+    line-height: 0.7;
+    color: var(--text-secondary);
+  }
+
+  .matrix-cells {
+    display: grid;
+    gap: 10px 20px;
+    padding: 6px 0;
+  }
+  .matrix-cells.c2 { grid-template-columns: 1fr 1fr; }
+  .matrix-cells.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .mcell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    width: 54px;
+    padding: 10px 4px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .mcell::-webkit-inner-spin-button, .mcell::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .mcell:hover {
+    background: var(--surface-2);
+    border-bottom-color: var(--border-strong);
+  }
+  .mcell:focus {
+    background: var(--sky-bg);
+    border-bottom-color: var(--sky);
+    border-bottom-width: 1.5px;
+  }
+  .mcell.col-i { color: #b06e4f; }
+  .mcell.col-j { color: #3a7ba6; }
+
+  .mcell-out {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    width: 62px;
+    padding: 10px 4px;
+    text-align: center;
+    color: var(--text);
+    transition: var(--transition);
+    border-radius: 6px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+  }
+  .mcell-out:hover { background: var(--sage-bg); }
+  .mcell-out.hot {
+    background: var(--sage-bg);
+    box-shadow: 0 0 0 1.5px var(--sage);
+  }
+  .mcell-out .spec-hint {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+
+  .mrow-hl {
+    background: rgba(232, 168, 136, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(232, 168, 136, 0.4);
+    border-radius: 4px;
+  }
+  .mcol-hl {
+    background: rgba(126, 182, 217, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(126, 182, 217, 0.4);
+    border-radius: 4px;
+  }
+
+  .matrix-op {
+    font-size: 40px;
+    color: var(--text-tertiary);
+    font-weight: 200;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+  }
+
+  /* DOT PRODUCT READOUT */
+  .dot-product {
+    margin-top: 32px;
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--text-secondary);
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+    position: relative;
+  }
+  .dot-product.idle {
+    color: var(--text-tertiary);
+    border-style: dashed;
+    background: transparent;
+  }
+  .dot-product.idle::before {
+    content: '// ';
+    color: var(--text-tertiary);
+    opacity: 0.5;
+  }
+  .dot-product .ni { color: #b06e4f; font-weight: 700; }
+  .dot-product .nj { color: #3a7ba6; font-weight: 700; }
+  .dot-product .nr { color: var(--text); font-weight: 700; font-size: 18px; }
+  .dot-product .plus, .dot-product .times { color: var(--text-tertiary); }
+  .dot-product .eq {
+    margin: 0 12px; font-size: 17px; color: var(--text-tertiary);
+  }
+
+  /* DIMENSION CONTROLS */
+  .dim-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .dim-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center;
+    padding: 0 8px;
+  }
+  .dim-pill-group {
+    display: flex;
+    gap: 0;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .dim-pill {
+    padding: 5px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .dim-pill.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .dim-pill:not(.active):hover { color: var(--text); }
+
+  .preset-row {
+    display: flex; gap: 6px; justify-content: center;
+    margin-top: 16px; flex-wrap: wrap;
+  }
+  .preset-btn {
+    padding: 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-weight: 500;
+  }
+  .preset-btn:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+  }
+
+  /* DRAWERS */
+  .drawers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .drawer:hover { box-shadow: var(--shadow-sm); }
+
+  .drawer-head {
+    width: 100%;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: var(--transition);
+  }
+  .drawer-head:hover { background: var(--surface-2); }
+
+  .drawer-head-left {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .drawer-chevron {
+    color: var(--text-tertiary);
+    transition: transform var(--transition);
+  }
+  .drawer.open .drawer-chevron { transform: rotate(90deg); }
+
+  .drawer-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .drawer-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  .drawer-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .drawer.open .drawer-body { max-height: 800px; }
+  .drawer-body-inner {
+    padding: 4px 20px 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .drawer-body p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .drawer-body p:last-child { margin-bottom: 0; }
+  .drawer-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* Code drawer */
+  .code-block {
+    background: #1c1c1a;
+    color: #e8e8e4;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block .kw { color: #a99cc4; }
+  .code-block .fn { color: #7eb6d9; }
+  .code-block .num { color: #e8a888; }
+  .code-block .str { color: #9bb894; }
+  .code-block .cmt { color: #6b6b66; font-style: italic; }
+  .code-run {
+    position: absolute;
+    top: 10px; right: 10px;
+    padding: 4px 10px;
+    background: var(--sage);
+    color: #1c1c1a;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .code-run:hover { background: #b2cfaa; }
+
+  /* Check yourself */
+  .quiz-item {
+    margin-bottom: 14px;
+  }
+  .quiz-q {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .quiz-options {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .quiz-opt {
+    padding: 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+  }
+  .quiz-opt:hover { border-color: var(--border-strong); color: var(--text); }
+  .quiz-opt.correct {
+    background: var(--sage-bg);
+    border-color: var(--sage);
+    color: #2d4024;
+    font-weight: 600;
+  }
+  .quiz-opt.wrong {
+    background: #faecec;
+    border-color: #d4a0a0;
+    color: #844040;
+    text-decoration: line-through;
+  }
+
+  /* RELATED */
+  .related {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px dashed var(--border);
+  }
+  .related-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .related-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+  }
+  .related-title::before { content: '// '; }
+  .related-all {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+  }
+  .related-all:hover { color: var(--text); }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .related-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .related-card:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .related-card-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .related-card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--text-secondary); }
+  .foot-links { display: flex; gap: 20px; }
+
+  @media (max-width: 900px) {
+    .drawers { grid-template-columns: 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+    .stats-float { position: static; flex-direction: row; margin-bottom: 24px; }
+    .stage { padding: 36px 20px; }
+    .matrix-bracket { font-size: 72px; }
+    .mcell, .mcell-out { font-size: 16px; width: 46px; padding: 7px 2px; }
+    .matrix-grid { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <span>NumLab</span>
+      <span class="brand-io">.io</span>
+    </div>
+    <div class="crumb">
+      <span class="sep">/</span>
+      <a href="#">browse</a>
+      <span class="sep">/</span>
+      <a href="#">math</a>
+      <span class="sep">/</span>
+      <span class="current">matrix_multiply</span>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="action-btn">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+      </svg>
+      share
+    </button>
+    <button class="action-btn primary">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M16 4h4v4M14 10l6-6M20 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h4"/>
+      </svg>
+      fork()
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- PAGE HEAD -->
+  <div class="page-head">
+    <div class="page-head-left">
+      <div class="page-eyebrow">math · linear_algebra</div>
+      <h1>Matrix Multiplication</h1>
+      <p class="tagline">Edit <em>A</em> and <em>B</em>. Hover any cell of <em>A&nbsp;×&nbsp;B</em> to see the dot product that produced it.</p>
+      <div class="meta-tags">
+        <span class="meta-tag">matrix</span>
+        <span class="meta-tag">linear-algebra</span>
+        <span class="meta-tag">dot-product</span>
+      </div>
+    </div>
+    <div class="page-head-right">
+      <div class="state-chip" id="stateChip">
+        <span class="dot"></span>
+        <span id="stateLabel">initial state</span>
+        <button class="copy-btn" id="copyBtn">
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          copy link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="stage">
+    <div class="stage-inner">
+
+      <div class="stats-float">
+        <div class="stat-pill">
+          <span class="sdot"></span>
+          <span>A shape</span>
+          <span class="val" id="statA">2×2</span>
+        </div>
+        <div class="stat-pill">
+          <span class="sdot"></span>
+          <span>B shape</span>
+          <span class="val" id="statB">2×2</span>
+        </div>
+        <div class="stat-pill">
+          <span class="sdot"></span>
+          <span>flops</span>
+          <span class="val" id="statFlops">8</span>
+        </div>
+      </div>
+
+      <!-- Matrix Composition -->
+      <div class="matrix-grid" id="matrixGrid">
+        <!-- A -->
+        <div class="matrix-block" id="blockA">
+          <span class="matrix-label">matrix <em>A</em></span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells c2" id="matA"></div>
+          <span class="matrix-bracket">]</span>
+          <span class="matrix-dims" id="dimsA">2 × 2</span>
+        </div>
+
+        <div class="matrix-op">×</div>
+
+        <!-- B -->
+        <div class="matrix-block" id="blockB">
+          <span class="matrix-label">matrix <em>B</em></span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells c2" id="matB"></div>
+          <span class="matrix-bracket">]</span>
+          <span class="matrix-dims" id="dimsB">2 × 2</span>
+        </div>
+
+        <div class="matrix-op">=</div>
+
+        <!-- C -->
+        <div class="matrix-block" id="blockC">
+          <span class="matrix-label">result <em>A × B</em></span>
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-cells c2" id="matC"></div>
+          <span class="matrix-bracket">]</span>
+          <span class="matrix-dims" id="dimsC">2 × 2</span>
+        </div>
+      </div>
+
+      <!-- Dot Product Readout -->
+      <div class="dot-product idle" id="dotProduct">
+        hover any cell in <em style="color:var(--text-secondary);font-style:italic;margin:0 4px;">A × B</em> to trace its dot product
+      </div>
+
+      <!-- Dimension Controls -->
+      <div class="dim-controls">
+        <span class="dim-label">A size</span>
+        <div class="dim-pill-group" id="dimsAGroup">
+          <button class="dim-pill" data-a="2x2">2×2</button>
+          <button class="dim-pill active" data-a="2x2">preset</button>
+          <button class="dim-pill" data-a="2x3">2×3</button>
+          <button class="dim-pill" data-a="3x2">3×2</button>
+          <button class="dim-pill" data-a="3x3">3×3</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button class="preset-btn" data-preset="identity">identity</button>
+        <button class="preset-btn" data-preset="rotate">rotation 45°</button>
+        <button class="preset-btn" data-preset="scale">scale 2×</button>
+        <button class="preset-btn" data-preset="random">randomize</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DRAWERS -->
+  <div class="drawers">
+
+    <!-- Explain -->
+    <div class="drawer" id="drawer-explain">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Explain</span>
+        </div>
+        <span class="drawer-meta">~160 words</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <p>Multiplying an <code>m×n</code> matrix by an <code>n×p</code> matrix produces an <code>m×p</code> matrix. Each cell <code>C[i][j]</code> is the <em>dot product</em> of row <code>i</code> of <code>A</code> with column <code>j</code> of <code>B</code>.</p>
+          <p>The middle dimensions must match — that's why <code>A</code> needs the same number of columns as <code>B</code> has rows. When they don't match, the operation is undefined.</p>
+          <p>Hover any output cell above to see exactly which row and column combined to produce it. The peach tint marks row positions; the sky tint marks column positions.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code -->
+    <div class="drawer" id="drawer-code">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Try in code</span>
+        </div>
+        <span class="drawer-meta">python · numpy</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <div class="code-block">
+<button class="code-run">
+  <svg width="8" height="8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  run
+</button>
+<span class="kw">import</span> numpy <span class="kw">as</span> np<br>
+<br>
+A = np.array([[<span class="num">1</span>, <span class="num">2</span>], [<span class="num">3</span>, <span class="num">4</span>]])<br>
+B = np.array([[<span class="num">5</span>, <span class="num">6</span>], [<span class="num">7</span>, <span class="num">8</span>]])<br>
+<br>
+<span class="cmt"># @ is matrix multiply in Python 3.5+</span><br>
+C = A @ B<br>
+<span class="fn">print</span>(C)<br>
+<span class="cmt"># [[19 22]</span><br>
+<span class="cmt">#  [43 50]]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check yourself -->
+    <div class="drawer" id="drawer-quiz">
+      <button class="drawer-head">
+        <div class="drawer-head-left">
+          <svg class="drawer-chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="drawer-label">Check yourself</span>
+        </div>
+        <span class="drawer-meta">2 questions · not scored</span>
+      </button>
+      <div class="drawer-body">
+        <div class="drawer-body-inner">
+          <div class="quiz-item">
+            <div class="quiz-q">If A is 3×2 and B is 2×4, what shape is A × B?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" data-correct="true">3×4</button>
+              <button class="quiz-opt">2×2</button>
+              <button class="quiz-opt">4×3</button>
+              <button class="quiz-opt">undefined</button>
+            </div>
+          </div>
+          <div class="quiz-item">
+            <div class="quiz-q">Is matrix multiplication commutative? (does A × B always equal B × A?)</div>
+            <div class="quiz-options">
+              <button class="quiz-opt">yes, always</button>
+              <button class="quiz-opt" data-correct="true">no, rarely</button>
+              <button class="quiz-opt">only for square matrices</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RELATED -->
+  <div class="related">
+    <div class="related-head">
+      <div class="related-title">related playgrounds</div>
+      <a href="#" class="related-all">browse all →</a>
+    </div>
+    <div class="related-grid">
+      <div class="related-card">
+        <div class="related-card-title">Transform Plane</div>
+        <div class="related-card-tag">math · linear-algebra</div>
+      </div>
+      <div class="related-card">
+        <div class="related-card-title">Determinant as Area</div>
+        <div class="related-card-tag">math · determinant</div>
+      </div>
+      <div class="related-card">
+        <div class="related-card-title">Dot Product</div>
+        <div class="related-card-tag">math · vector</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>numlab.io · MIT &amp; CC BY-SA · v2.0</div>
+  <div class="foot-links">
+    <a href="#">home</a>
+    <a href="#">browse</a>
+    <a href="#">github</a>
+    <a href="#">contribute</a>
+  </div>
+</footer>
+
+<script>
+  // ═══ Matrix state ═══
+  let A = [[1, 2], [3, 4]];
+  let B = [[5, 6], [7, 8]];
+  const INIT_A = JSON.stringify(A);
+  const INIT_B = JSON.stringify(B);
+
+  const matAEl = document.getElementById('matA');
+  const matBEl = document.getElementById('matB');
+  const matCEl = document.getElementById('matC');
+  const dpEl = document.getElementById('dotProduct');
+  const stateChip = document.getElementById('stateChip');
+  const stateLabel = document.getElementById('stateLabel');
+  const copyBtn = document.getElementById('copyBtn');
+
+  function multiply(A, B) {
+    const rowsA = A.length, colsA = A[0].length, colsB = B[0].length;
+    const C = Array.from({length: rowsA}, () => Array(colsB).fill(0));
+    for (let i = 0; i < rowsA; i++)
+      for (let j = 0; j < colsB; j++)
+        for (let k = 0; k < colsA; k++)
+          C[i][j] += A[i][k] * B[k][j];
+    return C;
+  }
+
+  function renderMatrixA() {
+    matAEl.innerHTML = '';
+    const cols = A[0].length;
+    matAEl.className = `matrix-cells c${cols}`;
+    A.forEach((row, r) => {
+      row.forEach((val, c) => {
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = `mcell ${c === 0 ? 'col-i' : 'col-j'}`;
+        inp.value = val;
+        inp.dataset.r = r; inp.dataset.c = c;
+        inp.addEventListener('input', e => {
+          A[r][c] = parseFloat(e.target.value) || 0;
+          renderResult();
+          updateStateChip();
+        });
+        matAEl.appendChild(inp);
+      });
+    });
+    document.getElementById('dimsA').textContent = `${A.length} × ${A[0].length}`;
+    document.getElementById('statA').textContent = `${A.length}×${A[0].length}`;
+  }
+
+  function renderMatrixB() {
+    matBEl.innerHTML = '';
+    const cols = B[0].length;
+    matBEl.className = `matrix-cells c${cols}`;
+    B.forEach((row, r) => {
+      row.forEach((val, c) => {
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = `mcell ${r === 0 ? 'col-i' : 'col-j'}`;
+        inp.value = val;
+        inp.dataset.r = r; inp.dataset.c = c;
+        inp.addEventListener('input', e => {
+          B[r][c] = parseFloat(e.target.value) || 0;
+          renderResult();
+          updateStateChip();
+        });
+        matBEl.appendChild(inp);
+      });
+    });
+    document.getElementById('dimsB').textContent = `${B.length} × ${B[0].length}`;
+    document.getElementById('statB').textContent = `${B.length}×${B[0].length}`;
+  }
+
+  function renderResult() {
+    const C = multiply(A, B);
+    matCEl.innerHTML = '';
+    const cols = C[0].length;
+    matCEl.className = `matrix-cells c${cols}`;
+    C.forEach((row, r) => {
+      row.forEach((val, c) => {
+        const out = document.createElement('div');
+        out.className = 'mcell-out';
+        out.dataset.r = r; out.dataset.c = c;
+        // Round to 2 decimals if needed
+        out.textContent = Number.isInteger(val) ? val : val.toFixed(2);
+        out.addEventListener('mouseenter', () => highlightDotProduct(r, c));
+        out.addEventListener('mouseleave', clearDotProduct);
+        matCEl.appendChild(out);
+      });
+    });
+    document.getElementById('dimsC').textContent = `${C.length} × ${C[0].length}`;
+    // flops
+    document.getElementById('statFlops').textContent = A.length * B[0].length * A[0].length * 2;
+  }
+
+  function highlightDotProduct(r, c) {
+    // Highlight row r in A
+    matAEl.querySelectorAll(`.mcell[data-r="${r}"]`).forEach(el => el.classList.add('mrow-hl'));
+    // Highlight col c in B
+    matBEl.querySelectorAll(`.mcell[data-c="${c}"]`).forEach(el => el.classList.add('mcol-hl'));
+    // Highlight the cell itself
+    const cell = matCEl.querySelector(`.mcell-out[data-r="${r}"][data-c="${c}"]`);
+    if (cell) cell.classList.add('hot');
+
+    // Build readout
+    const n = A[0].length;
+    let parts = [];
+    for (let k = 0; k < n; k++) {
+      parts.push(`<span class="ni">${A[r][k]}</span><span class="times">×</span><span class="nj">${B[k][c]}</span>`);
+    }
+    const result = multiply(A, B)[r][c];
+    dpEl.classList.remove('idle');
+    dpEl.innerHTML = `C[${r}][${c}] = ${parts.join(' <span class="plus">+</span> ')} <span class="eq">=</span> <span class="nr">${Number.isInteger(result) ? result : result.toFixed(2)}</span>`;
+  }
+
+  function clearDotProduct() {
+    matAEl.querySelectorAll('.mrow-hl').forEach(el => el.classList.remove('mrow-hl'));
+    matBEl.querySelectorAll('.mcol-hl').forEach(el => el.classList.remove('mcol-hl'));
+    matCEl.querySelectorAll('.hot').forEach(el => el.classList.remove('hot'));
+    dpEl.classList.add('idle');
+    dpEl.innerHTML = 'hover any cell in <em style="color:var(--text-secondary);font-style:italic;margin:0 4px;">A × B</em> to trace its dot product';
+  }
+
+  function updateStateChip() {
+    const changed = JSON.stringify(A) !== INIT_A || JSON.stringify(B) !== INIT_B;
+    if (changed) {
+      stateChip.classList.add('modified');
+      stateLabel.textContent = 'modified';
+    } else {
+      stateChip.classList.remove('modified');
+      stateLabel.textContent = 'initial state';
+    }
+  }
+
+  // Copy link
+  copyBtn.addEventListener('click', () => {
+    const state = btoa(JSON.stringify({A, B}));
+    const url = `${window.location.origin}${window.location.pathname}?s=${state}`;
+    // Since clipboard API may not work in sandbox, just simulate
+    try { navigator.clipboard?.writeText(url); } catch(e) {}
+    stateChip.classList.add('copied');
+    copyBtn.innerHTML = `
+      <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      copied
+    `;
+    setTimeout(() => {
+      stateChip.classList.remove('copied');
+      copyBtn.innerHTML = `
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+        copy link
+      `;
+    }, 1500);
+  });
+
+  // Drawer toggle
+  document.querySelectorAll('.drawer-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Quiz click
+  document.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const parent = opt.parentElement;
+      parent.querySelectorAll('.quiz-opt').forEach(o => {
+        if (o.dataset.correct === 'true') o.classList.add('correct');
+        else if (o === opt && !o.dataset.correct) o.classList.add('wrong');
+      });
+    });
+  });
+
+  // Presets
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      if (p === 'identity') { A = [[1,0],[0,1]]; B = [[1,0],[0,1]]; }
+      else if (p === 'rotate') {
+        const s = Math.sin(Math.PI/4), c = Math.cos(Math.PI/4);
+        A = [[c, -s], [s, c]]; B = [[1,0],[0,1]];
+        A = A.map(row => row.map(v => +v.toFixed(2)));
+      }
+      else if (p === 'scale') { A = [[2,0],[0,2]]; B = [[1,0],[0,1]]; }
+      else if (p === 'random') {
+        A = [[rand(),rand()],[rand(),rand()]];
+        B = [[rand(),rand()],[rand(),rand()]];
+      }
+      // For simplicity, keep 2x2
+      renderMatrixA();
+      renderMatrixB();
+      renderResult();
+      updateStateChip();
+    });
+  });
+  function rand() { return Math.floor(Math.random() * 10) - 2; }
+
+  // Dimension pills (simplified — only 2x2 for this demo)
+  document.querySelectorAll('[data-a]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-a]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Open Explain drawer by default for discoverability (subtle nudge)
+  document.getElementById('drawer-explain').classList.add('open');
+
+  // Init
+  renderMatrixA();
+  renderMatrixB();
+  renderResult();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* ─── matrix.css — shared by Matrix.tsx and MatrixDisplay.tsx ─── */
+
+.matrix-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  position: relative;
+}
+
+.matrix-label {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.matrix-dims {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Bracket character — Inter 200 at large size */
+.matrix-bracket {
+  font-family: 'Inter', sans-serif;
+  font-size: 96px;
+  font-weight: 200;
+  line-height: 0.7;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.matrix-cells {
+  display: grid;
+  gap: 8px 20px;
+  padding: 8px 0;
+}
+
+/* Column count helpers */
+.matrix-cells.cols-1 { grid-template-columns: 1fr; }
+.matrix-cells.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.matrix-cells.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.matrix-cells.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.matrix-cells.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+/* ─── Editable input cell (Matrix.tsx) ─── */
+.mcell-input {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  width: 54px;
+  padding: 10px 4px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+/* remove spin buttons on number inputs */
+.mcell-input::-webkit-inner-spin-button,
+.mcell-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.mcell-input[type='number'] { -moz-appearance: textfield; }
+
+.mcell-input:hover {
+  background: var(--surface-2);
+  border-bottom-color: var(--border-strong);
+}
+
+.mcell-input:focus {
+  background: var(--sky-bg);
+  border-bottom-color: var(--sky);
+  border-bottom-width: 1.5px;
+}
+
+/* Column tints */
+.mcell-input.tint-i  { color: #b06e4f; }
+.mcell-input.tint-j  { color: #3a7ba6; }
+
+/* Row / col highlight stripes */
+.mcell-input.hl-row {
+  background: rgba(232, 168, 136, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(232, 168, 136, 0.3);
+  border-radius: 4px;
+}
+.mcell-input.hl-col {
+  background: rgba(126, 182, 217, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(126, 182, 217, 0.3);
+  border-radius: 4px;
+}
+
+/* ─── Read-only output cell (MatrixDisplay.tsx) ─── */
+.mcell-out {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  min-width: 54px;
+  padding: 10px 4px;
+  text-align: center;
+  color: var(--text);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  border-radius: 4px;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.mcell-out[data-clickable='true'] { cursor: pointer; }
+
+.mcell-out:hover,
+.mcell-out.hovered {
+  background: var(--sage-bg);
+}
+
+.mcell-out.highlighted {
+  background: var(--sage-bg);
+  box-shadow: 0 0 0 1.5px var(--sage);
+}
+
+/* Value-change flash: scale pulse 200ms ease-out */
+@keyframes cell-flash {
+  0%   { transform: scale(1);    background: var(--sage-bg); }
+  40%  { transform: scale(1.15); background: var(--sage-bg); }
+  100% { transform: scale(1);    background: transparent; }
+}
+
+.mcell-out.flashing {
+  animation: cell-flash 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcell-out.flashing {
+    animation: none;
+    background: var(--sage-bg);
+  }
+}

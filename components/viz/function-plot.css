@@ -1,0 +1,97 @@
+/* ─── function-plot.css — generic f(x) SVG plotter ─── */
+
+.function-plot-svg {
+  display: block;
+}
+
+/* Plot area background */
+.fp-bg {
+  fill: var(--surface-2);
+  rx: 6px;
+}
+
+/* Grid lines — dashed, border color */
+.fp-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+/* Axes — solid, border-strong */
+.fp-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Axis tick labels — JetBrains Mono, tertiary */
+.fp-axis-label {
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  fill: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* x/y domain labels (e.g. "x", "f(x)") */
+.fp-domain-label {
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  fill: var(--text-tertiary);
+  pointer-events: none;
+}
+
+/* Primary curve */
+.fp-curve {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Secondary curve (e.g. derivative — dashed, lighter) */
+.fp-curve-secondary {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.65;
+}
+
+/* Marker circles at specific x values */
+.fp-marker {
+  stroke-width: 2;
+  fill: var(--surface);
+  r: 4;
+}
+
+/* Marker labels — JetBrains Mono 10px */
+.fp-marker-label {
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Crosshair lines */
+.fp-crosshair {
+  stroke: var(--text-tertiary);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
+/* Crosshair intersection dot */
+.fp-crosshair-dot {
+  fill: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* Crosshair coordinate readout (top-left or top-right corner) */
+.fp-crosshair-readout {
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}

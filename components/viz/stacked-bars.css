@@ -1,0 +1,39 @@
+/* ─── stacked-bars.css — horizontal/vertical stacked bar chart ─── */
+
+.stacked-bars-svg {
+  display: block;
+}
+
+.stacked-bars-segment {
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    y var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out);
+}
+
+.stacked-bars-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stacked-bars-legend-text {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.stacked-bars-tooltip-bg {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 8px rgba(28, 28, 26, 0.08));
+}
+
+.stacked-bars-tooltip-text {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}

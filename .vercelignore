@@ -1,0 +1,5 @@
+Docs/
+Templates/
+.claude/
+*.md
+!README.md

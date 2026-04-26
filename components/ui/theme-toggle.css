@@ -1,0 +1,71 @@
+/* ────────────── Theme Toggle ────────────── */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.theme-toggle:active {
+  background: var(--border);
+}
+
+/* Icon wrapper — handles the rotation animation */
+.theme-toggle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/*
+ * When the icon swaps (dark → light or light → dark) we animate a quarter-turn.
+ * The data attribute changes synchronously with React state, so the
+ * CSS transition fires at the same time as the icon swap.
+ */
+.theme-toggle__icon[data-theme-is-dark="true"] {
+  transform: rotate(30deg);
+}
+
+.theme-toggle__icon[data-theme-is-dark="false"] {
+  transform: rotate(0deg);
+}
+
+/* Pill variant — used in floating nav */
+.theme-toggle--pill {
+  /* 28×28 set via inline style from the component */
+}
+
+/* Sticky variant — used in sticky nav */
+.theme-toggle--sticky {
+  /* 32×32 set via inline style from the component */
+}
+
+/* Focus ring — keyboard navigation */
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* Reduced-motion: disable rotation, keep instant color transition */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle__icon {
+    transition: none;
+  }
+}

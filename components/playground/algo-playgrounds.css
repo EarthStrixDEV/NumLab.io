@@ -1,0 +1,56 @@
+/* ─── Algorithm Playground Shared Styles ──────────────────────────────────── */
+/* Covers: BFS/DFS, A*, Binary Search, Quicksort, Merge Sort, Heapify,        */
+/*         Hash Collision, Recursion Unwinder                                  */
+
+/* ─── Shared control row (step/play buttons) ──────────────────────────────── */
+
+.race-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ─── Grid Canvas (A* Pathfinder) ─────────────────────────────────────────── */
+
+.grid-canvas-root {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: visible;
+}
+
+/* ─── Array Blocks (Binary Search) ─────────────────────────────────────────── */
+
+.array-blocks-root {
+  display: block;
+  overflow: visible;
+}
+
+/* ─── Tree Viz (Heapify) ─────────────────────────────────────────────────── */
+
+.tree-viz-root {
+  display: block;
+  overflow: visible;
+}
+
+/* ─── Hash Table ─────────────────────────────────────────────────────────── */
+
+.hash-table-root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Call Stack ─────────────────────────────────────────────────────────── */
+
+.call-stack-root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Queue/Stack Panel (BFS/DFS) ────────────────────────────────────────── */
+
+.qs-panel-root {
+  display: flex;
+  flex-direction: column;
+}

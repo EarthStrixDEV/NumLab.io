@@ -1,0 +1,106 @@
+/* ─── Hint (tooltip pill) ───────────────────────────────────────────────────
+   Absolute-positioned relative to parent (parent needs position: relative).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.hint {
+  position: absolute;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  pointer-events: none;
+  animation: hintFadeIn var(--duration-base) var(--ease-out);
+  user-select: none;
+}
+
+@keyframes hintFadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Arrow ──────────────────────────────────────────────────────────────── */
+
+.hint-arrow {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+/* ─── Positional variants ────────────────────────────────────────────────── */
+
+/* top */
+.hint--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hint--top .hint-arrow {
+  top: calc(100% - 3px);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+/* bottom */
+.hint--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hint--bottom .hint-arrow {
+  bottom: calc(100% - 3px);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+}
+
+/* left */
+.hint--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hint--left .hint-arrow {
+  left: calc(100% - 3px);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+/* right */
+.hint--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hint--right .hint-arrow {
+  right: calc(100% - 3px);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}

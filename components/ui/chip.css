@@ -1,0 +1,54 @@
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 6px 11px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: var(--transition);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.tag-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.tag-chip.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.tag-chip.active-sky { background: var(--sky); border-color: var(--sky); color: #12344a; }
+.tag-chip.active-peach { background: var(--peach); border-color: var(--peach); color: #5a3220; }
+.tag-chip.active-sage { background: var(--sage); border-color: var(--sage); color: #2d4024; }
+.tag-chip.active-lilac { background: var(--lilac); border-color: var(--lilac); color: #372f4a; }
+.tag-chip.active-gold { background: var(--gold); border-color: var(--gold); color: #4a3510; }
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-sky { background: var(--sky); }
+.dot-peach { background: var(--peach); }
+.dot-sage { background: var(--sage); }
+.dot-lilac { background: var(--lilac); }
+.dot-gold { background: var(--gold); }
+
+.static-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 7px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}

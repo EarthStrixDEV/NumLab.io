@@ -1,0 +1,64 @@
+/* ─── graph.css — generic directed/undirected graph visualization ─── */
+
+.graph-root {
+  display: block;
+  line-height: 0;
+  position: relative;
+}
+
+.graph-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ─── Edges ─── */
+.graph-edge {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  fill: none;
+  transition:
+    stroke var(--duration-base) var(--ease-in-out),
+    stroke-width var(--duration-base) var(--ease-in-out);
+}
+.graph-edge.state-active { stroke: var(--peach); stroke-width: 2; }
+.graph-edge.state-path   { stroke: var(--sage);  stroke-width: 2; }
+
+/* ─── Nodes ─── */
+.graph-node {
+  transition:
+    fill var(--duration-base) var(--ease-in-out),
+    stroke var(--duration-base) var(--ease-in-out);
+  cursor: default;
+}
+.graph-node.clickable { cursor: pointer; }
+
+/* State fills */
+.graph-node.state-default  { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1.5; }
+.graph-node.state-visiting { fill: var(--peach-bg);  stroke: var(--peach); stroke-width: 2; }
+.graph-node.state-visited  { fill: var(--sage-bg);   stroke: var(--sage);  stroke-width: 1.5; }
+.graph-node.state-start    { fill: var(--sky-bg);    stroke: var(--sky);   stroke-width: 2; }
+.graph-node.state-end      { fill: var(--gold-bg);   stroke: var(--gold);  stroke-width: 2; }
+
+/* Visiting pulse — applied via CSS animation (respects prefers-reduced-motion) */
+@keyframes nodeVisitPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+.graph-node.state-visiting {
+  animation: nodeVisitPulse 1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .graph-node.state-visiting { animation: none; }
+}
+
+/* Node labels */
+.graph-node-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+  pointer-events: none;
+  dominant-baseline: central;
+  text-anchor: middle;
+  user-select: none;
+}

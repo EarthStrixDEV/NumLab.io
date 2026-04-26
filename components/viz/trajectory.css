@@ -1,0 +1,63 @@
+/* ─── trajectory.css — parabolic trajectory animator ─── */
+
+.trajectory-svg {
+  display: block;
+}
+
+.trajectory-ground {
+  stroke: var(--sage);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.trajectory-path {
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 5 3;
+}
+
+.trajectory-ball {
+  fill: var(--text);
+  transition: none;
+}
+
+.trajectory-vx-arrow {
+  stroke: var(--sky);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.trajectory-vy-arrow {
+  stroke: var(--peach);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.trajectory-annotation-line {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.trajectory-annotation-text {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10px;
+  fill: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.trajectory-axis-label {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 11px;
+  fill: var(--text-tertiary);
+}
+
+/* Respect reduced motion: disable ball animation by removing transition */
+@media (prefers-reduced-motion: reduce) {
+  .trajectory-ball {
+    /* Ball position is set via JS attribute — no CSS animation to suppress */
+  }
+}

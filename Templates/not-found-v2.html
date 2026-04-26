@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — NumLab.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --border: #eaeae4;
+    --border-strong: #dadad3;
+    --text: #1c1c1a;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #a0a09a;
+    --sky: #7eb6d9;       --sky-bg: #eaf4fb;
+    --peach: #e8a888;     --peach-bg: #faefe7;
+    --sage: #9bb894;      --sage-bg: #eef4ec;
+    --lilac: #a99cc4;     --lilac-bg: #f0edf6;
+    --gold: #e8c268;      --gold-bg: #faefd8;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.04);
+    --shadow: 0 1px 3px rgba(28, 28, 26, 0.06), 0 2px 8px rgba(28, 28, 26, 0.04);
+    --shadow-md: 0 4px 12px rgba(28, 28, 26, 0.06);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+  .brand-mark {
+    width: 22px; height: 22px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px;
+  }
+  .brand-io { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--sky); font-weight: 500; }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* LEFT — the message */
+  .msg-side {
+    max-width: 480px;
+  }
+
+  .terminal-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .terminal-line::before {
+    content: '$';
+    color: var(--sage);
+    font-weight: 600;
+  }
+  .terminal-line .path {
+    color: var(--text);
+    padding: 1px 6px;
+    background: var(--surface-2);
+    border-radius: 3px;
+  }
+  .terminal-line .caret {
+    display: inline-block;
+    width: 6px;
+    height: 13px;
+    background: var(--text);
+    margin-left: 2px;
+    animation: blink 1.1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  h1.big {
+    font-size: clamp(80px, 14vw, 180px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    margin-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+    position: relative;
+  }
+  h1.big .dot {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.08em;
+    background: var(--peach);
+    border-radius: 50%;
+    vertical-align: 0.12em;
+    margin: 0 0.04em;
+  }
+
+  .headline {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+  .headline em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-secondary);
+    position: relative;
+  }
+  .headline em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 8px;
+    background: var(--peach-bg);
+    z-index: -1;
+    transform: skew(-3deg);
+  }
+
+  .sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 440px;
+    margin-bottom: 32px;
+  }
+
+  .actions {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .btn-primary {
+    padding: 11px 18px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: var(--radius);
+    font-weight: 500; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 11px 14px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 13px;
+    background: var(--surface);
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: var(--transition);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .btn-ghost:hover { border-color: var(--text); }
+
+  .maybe {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .maybe-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .maybe-label::before { content: '// '; }
+  .maybe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .maybe-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .maybe-item:hover {
+    background: var(--surface-2);
+  }
+  .maybe-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .maybe-dot.sky { background: var(--sky); }
+  .maybe-dot.peach { background: var(--peach); }
+  .maybe-dot.lilac { background: var(--lilac); }
+  .maybe-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .maybe-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-left: auto;
+  }
+
+  /* RIGHT — the tiny playground */
+  .toy-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .toy-intro {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toy-intro .ln {
+    width: 24px; height: 1px; background: var(--border-strong);
+  }
+
+  /* THE LOST VECTOR TOY */
+  .toy {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .toy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--border) 0.8px, transparent 0.8px);
+    background-size: 20px 20px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .toy-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .toy-title::before { content: '// '; }
+
+  .toy-caption {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .toy-caption em {
+    color: var(--peach);
+    font-style: normal;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toy-plane {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .toy-plane svg {
+    width: 100%; height: 100%;
+    display: block;
+  }
+
+  .vec-orig {
+    stroke: var(--sky);
+    stroke-width: 2.5;
+    fill: none;
+  }
+  .vec-lost {
+    stroke: var(--peach);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-dasharray: 4 3;
+  }
+  .vec-tip {
+    fill: var(--peach);
+    cursor: grab;
+    transition: r 0.15s ease-out;
+  }
+  .vec-tip:hover { r: 8; }
+  .vec-tip.dragging { cursor: grabbing; r: 9; }
+  .vec-tip-orig {
+    fill: var(--sky);
+  }
+
+  .toy-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .toy-stat {
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toy-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+  }
+  .toy-stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .toy-stat.distance .toy-stat-value {
+    transition: color 0.3s ease;
+  }
+  .toy-stat.distance.found .toy-stat-value {
+    color: var(--sage);
+  }
+
+  .toy-ping {
+    position: absolute;
+    top: 12px; right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 9px;
+    background: var(--sage-bg);
+    color: #2d4024;
+    border-radius: 999px;
+    border: 1px solid var(--sage);
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    animation: foundPop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .toy-ping.show { display: inline-flex; }
+  @keyframes foundPop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--text-secondary); }
+  .foot-links { display: flex; gap: 20px; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; gap: 40px; padding: 24px; }
+    .toy-side { order: -1; }
+    h1.big { font-size: 96px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="brand">
+    <div class="brand-mark">N</div>
+    <span>NumLab</span>
+    <span class="brand-io">.io</span>
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- LEFT: 404 message -->
+  <div class="msg-side">
+    <div class="terminal-line">
+      cd <span class="path" id="reqPath">/play/quicksort-reverse</span><span class="caret"></span>
+    </div>
+
+    <h1 class="big">4<span class="dot"></span>4</h1>
+
+    <div class="headline">
+      This playground <em>doesn't exist</em>
+    </div>
+
+    <p class="sub">
+      Maybe it never did. Maybe we deleted it. Maybe there's a typo in the URL. Either way — nothing to compute here.
+    </p>
+
+    <div class="actions">
+      <a href="#" class="btn-primary">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M3 12l9-9 9 9"/>
+          <path d="M5 10v10h4v-6h6v6h4V10"/>
+        </svg>
+        home
+      </a>
+      <a href="#" class="btn-ghost">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-5-5"/>
+        </svg>
+        browse all thirty
+      </a>
+    </div>
+
+    <div class="maybe">
+      <div class="maybe-label">did you mean</div>
+      <div class="maybe-list">
+        <a href="#" class="maybe-item">
+          <span class="maybe-dot peach"></span>
+          <span class="maybe-name">Quicksort, Step by Step</span>
+          <span class="maybe-path">/play/algorithms/quicksort</span>
+        </a>
+        <a href="#" class="maybe-item">
+          <span class="maybe-dot peach"></span>
+          <span class="maybe-name">Sort Race</span>
+          <span class="maybe-path">/play/algorithms/sort-race</span>
+        </a>
+        <a href="#" class="maybe-item">
+          <span class="maybe-dot sky"></span>
+          <span class="maybe-name">Matrix Multiplication</span>
+          <span class="maybe-path">/play/math/multiply</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Mini playground to soften the blow -->
+  <div class="toy-side">
+    <div class="toy-intro">
+      <span class="ln"></span>
+      while you're here, find the lost vector
+      <span class="ln"></span>
+    </div>
+
+    <div class="toy">
+      <div class="toy-ping" id="foundPing">
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        found it
+      </div>
+
+      <div class="toy-title">lost_vector.playground</div>
+      <div class="toy-caption">drag the <em>dashed</em> arrow to match the solid one</div>
+
+      <div class="toy-plane">
+        <svg id="toyPlane" viewBox="-100 -100 200 200">
+          <defs>
+            <marker id="ario" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#7eb6d9"/>
+            </marker>
+            <marker id="arlo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8a888"/>
+            </marker>
+          </defs>
+
+          <!-- Grid -->
+          <g opacity="0.4">
+            <line x1="-90" y1="-60" x2="90" y2="-60" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="-90" y1="-30" x2="90" y2="-30" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="-90" y1="30" x2="90" y2="30" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="-90" y1="60" x2="90" y2="60" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="-60" y1="-90" x2="-60" y2="90" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="-30" y1="-90" x2="-30" y2="90" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="30" y1="-90" x2="30" y2="90" stroke="#dadad3" stroke-width="0.5"/>
+            <line x1="60" y1="-90" x2="60" y2="90" stroke="#dadad3" stroke-width="0.5"/>
+          </g>
+
+          <!-- Axes -->
+          <line x1="-90" y1="0" x2="90" y2="0" stroke="#a0a09a" stroke-width="0.6"/>
+          <line x1="0" y1="-90" x2="0" y2="90" stroke="#a0a09a" stroke-width="0.6"/>
+
+          <!-- Origin vector (target) -->
+          <line id="origLine" x1="0" y1="0" x2="55" y2="-40" class="vec-orig" marker-end="url(#ario)"/>
+          <circle cx="55" cy="-40" r="4" class="vec-tip-orig"/>
+
+          <!-- Lost vector (draggable) -->
+          <line id="lostLine" x1="0" y1="0" x2="-45" y2="55" class="vec-lost" marker-end="url(#arlo)"/>
+          <circle id="lostTip" cx="-45" cy="55" r="6" class="vec-tip"/>
+        </svg>
+      </div>
+
+      <div class="toy-readout">
+        <div class="toy-stat">
+          <span class="toy-stat-label">target</span>
+          <span class="toy-stat-value" id="targetVal">(2.8, 2.0)</span>
+        </div>
+        <div class="toy-stat distance" id="distStat">
+          <span class="toy-stat-label">distance</span>
+          <span class="toy-stat-value" id="distVal">6.52</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div>numlab.io · error 404 · still free though</div>
+  <div class="foot-links">
+    <a href="#">home</a>
+    <a href="#">browse</a>
+    <a href="#">github</a>
+  </div>
+</footer>
+
+<script>
+  // ═══ LOST VECTOR TOY ═══
+  const svg = document.getElementById('toyPlane');
+  const lostLine = document.getElementById('lostLine');
+  const lostTip = document.getElementById('lostTip');
+  const targetVal = document.getElementById('targetVal');
+  const distVal = document.getElementById('distVal');
+  const distStat = document.getElementById('distStat');
+  const foundPing = document.getElementById('foundPing');
+
+  // Target position (origin vector tip) — in SVG coordinates (y-flipped)
+  const TARGET = { x: 55, y: -40 };
+  // Display it in math coordinates
+  targetVal.textContent = `(${(TARGET.x/20).toFixed(1)}, ${(-TARGET.y/20).toFixed(1)})`;
+
+  let lost = { x: -45, y: 55 };
+
+  function updateLost() {
+    lostLine.setAttribute('x2', lost.x);
+    lostLine.setAttribute('y2', lost.y);
+    lostTip.setAttribute('cx', lost.x);
+    lostTip.setAttribute('cy', lost.y);
+
+    const dx = lost.x - TARGET.x;
+    const dy = lost.y - TARGET.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const mathDist = dist / 20; // 20 svg units = 1 math unit
+    distVal.textContent = mathDist.toFixed(2);
+
+    if (mathDist < 0.5) {
+      distStat.classList.add('found');
+      foundPing.classList.add('show');
+    } else {
+      distStat.classList.remove('found');
+      foundPing.classList.remove('show');
+    }
+  }
+
+  // Drag
+  let dragging = false;
+
+  function getSvgPoint(evt) {
+    const pt = svg.createSVGPoint();
+    const touch = evt.touches ? evt.touches[0] : evt;
+    pt.x = touch.clientX;
+    pt.y = touch.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const svgPoint = pt.matrixTransform(ctm.inverse());
+    return { x: svgPoint.x, y: svgPoint.y };
+  }
+
+  lostTip.addEventListener('mousedown', e => {
+    dragging = true;
+    lostTip.classList.add('dragging');
+  });
+  lostTip.addEventListener('touchstart', e => {
+    dragging = true;
+    lostTip.classList.add('dragging');
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const p = getSvgPoint(e);
+    if (!p) return;
+    lost.x = Math.max(-90, Math.min(90, p.x));
+    lost.y = Math.max(-90, Math.min(90, p.y));
+    updateLost();
+  });
+  window.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const p = getSvgPoint(e);
+    if (!p) return;
+    lost.x = Math.max(-90, Math.min(90, p.x));
+    lost.y = Math.max(-90, Math.min(90, p.y));
+    updateLost();
+    e.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('mouseup', () => {
+    dragging = false;
+    lostTip.classList.remove('dragging');
+  });
+  window.addEventListener('touchend', () => {
+    dragging = false;
+    lostTip.classList.remove('dragging');
+  });
+
+  updateLost();
+
+  // Show a fake requested path (use actual if URL has it)
+  const pathFromUrl = window.location.pathname;
+  if (pathFromUrl && pathFromUrl !== '/' && pathFromUrl.length > 1) {
+    // strip leading slash for aesthetics
+    document.getElementById('reqPath').textContent = pathFromUrl;
+  }
+</script>
+
+</body>
+</html>

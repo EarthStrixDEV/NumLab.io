@@ -1,0 +1,165 @@
+/* ─── plane.css — 2D coordinate plane with draggable basis vectors ─── */
+
+.plane-root {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  user-select: none;
+  touch-action: none;
+}
+
+.plane-svg {
+  display: block;
+}
+
+/* Grid lines (dashed, --border) */
+.plane-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+/* Axes (solid, --border-strong) */
+.plane-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+/* Basis vectors */
+.plane-vector {
+  stroke-width: 2.5;
+  fill: none;
+  pointer-events: none;
+}
+.plane-vector.vec-i { stroke: var(--peach); }
+.plane-vector.vec-j { stroke: var(--sky); }
+
+/* Arrow markers declared inline in SVG <defs> */
+
+/* Transformed unit grid overlay */
+.plane-transformed-line {
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.plane-transformed-line.vec-i { stroke: var(--peach); }
+.plane-transformed-line.vec-j { stroke: var(--sky); }
+
+/* Draggable handle circles */
+.plane-handle {
+  cursor: grab;
+  transition: r var(--duration-fast) var(--ease-out);
+}
+.plane-handle:active { cursor: grabbing; }
+.plane-handle.handle-i { fill: var(--peach); }
+.plane-handle.handle-j { fill: var(--sky); }
+.plane-handle:hover { r: 7; }
+
+/* Origin dot */
+.plane-origin {
+  fill: var(--border-strong);
+}
+
+/* Coordinate tooltip */
+.plane-coord {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Legend labels — Inter italic 14px per spec §3A */
+.plane-legend {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  pointer-events: none;
+}
+.plane-legend.vec-i { fill: #b06e4f; }
+.plane-legend.vec-j { fill: #3a7ba6; }
+
+/* Parallelogram spanned by î and ĵ */
+.plane-parallelogram {
+  fill: var(--sage-bg);
+  stroke: var(--sage);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.plane-parallelogram.flipped {
+  fill: var(--peach-bg);
+  stroke: var(--peach);
+}
+
+.plane-parallelogram.singular {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+}
+
+/* Determinant sign label inside parallelogram */
+.plane-det-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--sage);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.plane-det-label.flipped {
+  fill: #b06e4f;
+}
+
+/* Sample point — original (dashed line, ghost) */
+.plane-sample-orig {
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  fill: none;
+  pointer-events: none;
+}
+
+.plane-sample-dot-orig {
+  fill: var(--surface);
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.plane-sample-label-orig {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--text-tertiary);
+  pointer-events: none;
+}
+
+/* Sample point — transformed (solid sage) */
+.plane-sample-trans {
+  stroke: var(--sage);
+  stroke-width: 2;
+  fill: none;
+  pointer-events: none;
+}
+
+.plane-sample-dot-trans {
+  fill: var(--sage);
+  pointer-events: none;
+}
+
+.plane-sample-label-trans {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 600;
+  fill: var(--sage);
+  pointer-events: none;
+}
