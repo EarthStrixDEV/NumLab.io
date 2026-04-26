@@ -201,17 +201,58 @@ const GRID_N = 14;
 
 function computePaintTrain(state: PaintTrainState): PaintTrainResult {
   const { points, weights, hiddenSize, activation } = state;
-  const activ = getActivation(activation);
+  const h = hiddenSize;
+  const activFn =
+    activation === 'relu' ? relu : activation === 'tanh' ? tanh_ : sigmoid;
 
-  // Build 30×30 boundary grid
-  const boundary: BoundaryCell[][] = Array.from({ length: GRID_N }, (_, r) =>
-    Array.from({ length: GRID_N }, (_, c) => {
-      const x1 = c / (GRID_N - 1);
-      const x2 = 1 - r / (GRID_N - 1);
-      const score = predict(x1, x2, weights, hiddenSize, activ);
-      return { score };
-    })
-  );
+  // Decode weight offsets ONCE (was being rebuilt for every cell × every point)
+  // Layout: W0 (h×2) | b0 (h) | W1 (h×h) | b1 (h) | W2 (h) | b2 (1)
+  const W0_off = 0;
+  const b0_off = W0_off + h * 2;
+  const W1_off = b0_off + h;
+  const b1_off = W1_off + h * h;
+  const W2_off = b1_off + h;
+  const b2_off = W2_off + h;
+
+  // Reusable scratch buffers for hidden activations
+  const h0a = new Float64Array(h);
+  const h1a = new Float64Array(h);
+
+  // Inline predict — no allocations, no intermediate matrix construction
+  const predictFast = (x1: number, x2: number): number => {
+    // Layer 0: input → h0
+    for (let i = 0; i < h; i++) {
+      const z =
+        weights[W0_off + i * 2] * x1 +
+        weights[W0_off + i * 2 + 1] * x2 +
+        weights[b0_off + i];
+      h0a[i] = activFn(z);
+    }
+    // Layer 1: h0 → h1
+    for (let i = 0; i < h; i++) {
+      let z = weights[b1_off + i];
+      const rowOff = W1_off + i * h;
+      for (let j = 0; j < h; j++) z += weights[rowOff + j] * h0a[j];
+      h1a[i] = activFn(z);
+    }
+    // Output layer: h1 → scalar (always sigmoid)
+    let z = weights[b2_off];
+    for (let j = 0; j < h; j++) z += weights[W2_off + j] * h1a[j];
+    return sigmoid(z);
+  };
+
+  // Build GRID_N × GRID_N boundary grid
+  const denom = GRID_N - 1;
+  const boundary: BoundaryCell[][] = new Array(GRID_N);
+  for (let r = 0; r < GRID_N; r++) {
+    const row = new Array<BoundaryCell>(GRID_N);
+    const x2 = 1 - r / denom;
+    for (let c = 0; c < GRID_N; c++) {
+      const x1 = c / denom;
+      row[c] = { score: predictFast(x1, x2) };
+    }
+    boundary[r] = row;
+  }
 
   // Compute loss + accuracy on current points
   if (points.length === 0) {
@@ -222,7 +263,7 @@ function computePaintTrain(state: PaintTrainState): PaintTrainResult {
   let correct = 0;
   const eps = 1e-7;
   for (const pt of points) {
-    const p = predict(pt.x, pt.y, weights, hiddenSize, activ);
+    const p = predictFast(pt.x, pt.y);
     totalLoss += -(pt.cls * Math.log(p + eps) + (1 - pt.cls) * Math.log(1 - p + eps));
     const pred = p > 0.5 ? 1 : 0;
     if (pred === pt.cls) correct++;
